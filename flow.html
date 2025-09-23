@@ -54,7 +54,7 @@
     .pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--chip-brd);
       padding:6px 10px;border-radius:999px;font-size:.9rem}
     .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border:1px solid(var(--chip-brd);
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border:1px solid var(--chip-brd);
       border-radius:999px;cursor:pointer;user-select:none}
     .chip[aria-pressed="true"]{outline:2px solid #60a5fa; background:#edf5ff}
 
@@ -70,19 +70,24 @@
       align-items:center;min-height:var(--row-h);padding:8px 12px}
     .row > summary::-webkit-details-marker{display:none}
     .status-dot{width:10px;height:10px;border-radius:50%;background:var(--c,#9aa0a6);box-shadow:0 0 0 2px rgba(0,0,0,.06) inset}
-    .primary .name{font-weight:700;line-height:1.1}
-    .primary .sub{font-size:13px;opacity:var(--muted)}
+    .primary{font-weight:700;line-height:1.1}
     .meta{font-size:12px;opacity:var(--muted);white-space:nowrap}
     .row-body{padding:12px}
-    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+
+    /* ===== RTL lines (Label: Value) ===== */
+    .rtl-lines{direction:rtl;text-align:right}
+    .rtl-lines .line{display:block}
+    .rtl-lines .lbl{font-weight:700;margin-left:6px}
+
+    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;justify-content:flex-start}
     .controls select{padding:6px 10px;border:1px solid #ddd;border-radius:999px;background:#fff;font-size:14px}
-    .kv{display:grid;grid-template-columns:1fr 1fr; gap:8px; margin-top:6px}
-    @media (min-width:680px){ .kv{grid-template-columns:repeat(4,1fr)} }
-    .kv .box{background:var(--soft);border-radius:10px;padding:10px}
-    .kv .box .lbl{font-size:12px;opacity:.7;margin-bottom:4px}
+
+    .kvlines{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+    .kvline{display:block}
+    .kvline .lbl{font-weight:700;margin-left:6px}
+
     textarea.admin-notes{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;resize:vertical;min-height:64px}
     .more{margin-top:8px;padding-top:8px;border-top:1px dashed #e5e7eb}
-    .more .item{background:#fff;border:1px solid #eee;border-radius:10px;padding:8px 10px;margin:6px 0}
     .line-actions{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}
     .open-sheet{border:1px solid #e5e7eb;background:#fff;padding:6px 10px;border-radius:999px}
 
@@ -97,9 +102,7 @@
     .card{background:#fff;border:1px solid #eaeef5;border-radius:12px;padding:10px;box-shadow:0 6px 16px rgba(15,23,42,.06)}
     .card.drag{opacity:.65;transform:scale(.98)}
     .owner-dot{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#0f172a;background:#e8f0ff;border:1px solid #cfe3ff}
-    .mini{display:flex;align-items:center;gap:8px;justify-content:space-between}
-    .mini .name{font-weight:700}
-    .mini .sub{font-size:12px;opacity:.65}
+    .mini{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
     .mini .right{display:flex;align-items:center;gap:8px}
 
     /* ===== Utilities ===== */
@@ -317,6 +320,12 @@
       qEl.value=''; FILTERS={owner:null,hasNote:null}; buildFilters(); loadAll();
     });
 
+    // Helper to render a single "Label: Value" line
+    function kvLine(label, value){
+      const v = (value==null || String(value).trim()==='') ? '—' : value;
+      return `<div class="kvline"><span class="lbl">${label}:</span> ${v}</div>`;
+    }
+
     // Data loaders
     async function loadColumn(which,q=''){
       const list=document.getElementById('list-'+which);
@@ -349,13 +358,14 @@
 
     function phoneLink(p){ return p ? `<a href="tel:${p}" title="התקשר" class="pill" style="padding:4px 8px"><i data-feather='phone'></i></a>` : '' }
 
-    // Row renderer (List view)
+    // Row renderer (List view) — RTL + "Label: Value"
     function renderRow(item){
       const f=item.fields||{};
       const owners=META.owners?.length?META.owners:['ריק','חן','בלה','תמרה','ליאור','נטע'];
       const statuses=META.statuses?.length?META.statuses:['לטיפול','בעבודה','הסתיים'];
       const createdShort=fmtDate(f.createdAt);
       const statusClr=statusColor(f.status);
+      const fullName = ((f.firstName||'')+' '+(f.lastName||'')).trim();
 
       const ownerSel=`<select class="owner" data-rowid="${item.rowId}">
         ${owners.map(o=>`<option${(f.owner||'ריק')===o?' selected':''}>${o}</option>`).join('')}
@@ -364,30 +374,33 @@
         ${statuses.map(s=>`<option${(f.status||'לטיפול')===s?' selected':''}>${s}</option>`).join('')}
       </select>`;
 
+      // Keys to skip in the "more" section (we מציגים אותם כבר למעלה)
+      const skipMore = new Set(['adminNotes','firstName','lastName','phone','role','subject']);
+
       return `
-      <details class="row" data-rowid="${item.rowId}">
-        <summary>
+      <details class="row rtl-lines" data-rowid="${item.rowId}">
+        <summary class="rtl-lines">
           <span class="status-dot" style="--c:${statusClr}"></span>
-          <div class="primary">
-            <div class="name">${(f.firstName||'')+' '+(f.lastName||'')}</div>
-            <div class="sub" dir="ltr">${f.phone||''}</div>
+          <div class="primary rtl-lines">
+            <div class="line">${kvLine('שם', fullName)}</div>
+            <div class="line">${kvLine('טלפון', f.phone||'')}</div>
           </div>
-          <div class="meta">${createdShort}${f.caseId?` • ${f.caseId}`:''}</div>
+          <div class="meta rtl-lines">נוצר: ${createdShort}${f.caseId?` • תיק: ${f.caseId}`:''}</div>
           <i data-feather="chevron-down" class="chev"></i>
         </summary>
 
-        <div class="row-body">
+        <div class="row-body rtl-lines">
           <div class="controls">
-            <span class="pill">מטפל: ${ownerSel}</span>
-            <span class="pill">סטטוס: ${statusSel}</span>
+            <span class="pill">${kvLine('מטפל', ownerSel)}</span>
+            <span class="pill">${kvLine('סטטוס', statusSel)}</span>
             ${phoneLink(f.phone)}
           </div>
 
-          <div class="kv">
-            <div class="box"><div class="lbl">שם</div><div>${(f.firstName||'')+' '+(f.lastName||'')}</div></div>
-            <div class="box"><div class="lbl">טלפון</div><div dir="ltr">${f.phone||''}</div></div>
-            <div class="box"><div class="lbl">תפקיד</div><div>${f.role||''}</div></div>
-            <div class="box"><div class="lbl">מקצוע</div><div>${f.subject||''}</div></div>
+          <div class="kvlines">
+            ${kvLine('שם', fullName)}
+            ${kvLine('טלפון', f.phone||'')}
+            ${kvLine('תפקיד', f.role||'')}
+            ${kvLine('מקצוע', f.subject||'')}
           </div>
 
           <div style="margin-top:10px">
@@ -395,11 +408,11 @@
             <textarea class="admin-notes" data-rowid="${item.rowId}" placeholder="כתוב הערה…">${f.adminNotes||''}</textarea>
           </div>
 
-          <div class="more">
+          <div class="more kvlines">
             ${(f._keys||[]).map(k=>{
-              if(k==='adminNotes') return '';
+              if(skipMore.has(k)) return '';
               const v=f[k];
-              return `<div class="item"><div class="lbl" style="opacity:.75">${k}</div><div>${v==null?'':v}</div></div>`;
+              return kvLine(k, v==null?'':v);
             }).join('')}
           </div>
 
@@ -457,19 +470,20 @@
     function initials(name){ const p=name.trim().split(/\s+/); return (p[0]?.[0]||'')+(p[1]?.[0]||''); }
     function kbCard(item){
       const f=item.fields||{};
+      const fullName=((f.firstName||'')+' '+(f.lastName||'')).trim();
       return `
-        <div class="card" draggable="true" data-rowid="${item.rowId}">
+        <div class="card rtl-lines" draggable="true" data-rowid="${item.rowId}">
           <div class="mini">
-            <div>
-              <div class="name">${(f.firstName||'')+' '+(f.lastName||'')}</div>
-              <div class="sub" dir="ltr">${f.phone||''}</div>
+            <div class="rtl-lines" style="flex:1">
+              ${kvLine('שם', fullName)}
+              ${kvLine('טלפון', f.phone||'')}
             </div>
             <div class="right">
               <span class="owner-dot" title="${f.owner||'—'}">${initials(f.owner||'')}</span>
               <span class="status-dot" style="--c:${statusColor(f.status)}"></span>
             </div>
           </div>
-          <div class="sub" style="margin-top:6px">${fmtDate(f.createdAt)}${f.caseId?` • ${f.caseId}`:''}</div>
+          <div class="rtl-lines" style="margin-top:6px">נוצר: ${fmtDate(f.createdAt)}${f.caseId?` • תיק: ${f.caseId}`:''}</div>
         </div>`;
     }
     function renderKanban(){

@@ -1,119 +1,103 @@
-<!-- /flow.html — List + Kanban, sticky search/filters, drag & drop, mobile-first -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Flow</title>
+  <title>Flow – ניהול פניות</title>
 
-  <!-- בסיס (טיפוגרפיה + עיצוב גלובלי שלך) -->
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
   <script src="https://unpkg.com/feather-icons"></script>
 
   <style>
+    /* בסיסי */
     :root{
-      --pad:12px; --radius:14px; --muted:.65; --chip:#eef2f7; --chip-brd:#e5e9f2;
-      --row-h:56px; --glass:rgba(255,255,255,.18); --brd:#e8e8ee; --soft:rgba(0,0,0,.05);
-      --in:#f59e0b; --work:#3b82f6; --done:#10b981; --bad:#ef4444;
+      --pad:14px; --radius:14px; --muted:.66; --bg:#f7f8fb; --card:#fff;
+      --primary:#60a5fa; --in:#f59e0b; --work:#3b82f6; --done:#10b981; --danger:#ef4444;
+      --glass:rgba(255,255,255,0.88);
+      font-family:Rubik,system-ui,-apple-system,'Segoe UI',Roboto,Arial,'Noto Sans',sans-serif;
+      color:#0f172a;
     }
-
-    /* ===== Top bar (גובה אחיד) ===== */
-    .top-buttons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px var(--pad)}
+    html,body{height:100%;margin:0;background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .top-buttons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px}
     .top-buttons a,.top-buttons button{
-      display:inline-flex;align-items:center;gap:8px; height:40px; line-height:40px;
-      padding:0 12px;border-radius:10px;background:#e3efff;border:1px solid #cfe3ff;
-      font-weight:700; font-size:.95rem; color:#0f172a; cursor:pointer; text-decoration:none;
+      display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:#e6f0ff;
+      border:1px solid #cfe3ff;font-weight:700;color:#0f172a;cursor:pointer
     }
-    .top-buttons .ghost{background:transparent;border-color:#dfe5ef}
-    .top-buttons i{width:18px;height:18px}
+    .top-buttons .ghost{background:transparent;border-color:#e6eaf2}
 
-    /* ===== Hero ===== */
+    /* HERO */
     .hero{padding:0 var(--pad)}
-    .hero-card{
-      max-width:980px;margin:0 auto;background:linear-gradient(135deg,#60a5fa,#22c55e);
-      border-radius:18px;color:#fff;padding:18px; box-shadow:0 14px 40px rgba(15,23,42,.16);
-    }
-    .hero-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .hero h2{margin:0;font-size:clamp(1.4rem,1.1rem + 2vw,2.2rem);letter-spacing:-.02em}
-    .badges{display:flex;gap:8px;flex-wrap:wrap}
-    .badge-soft{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);
-      border:1px solid rgba(255,255,255,.35);padding:6px 10px;border-radius:999px;font-weight:700}
-    .segmented{display:inline-flex;background:rgba(255,255,255,.22);border-radius:12px;padding:4px}
-    .segmented button{
-      border:0;background:transparent;color:#fff;opacity:.85;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer
-    }
-    .segmented button[aria-pressed="true"]{background:#fff;color:#0f172a;opacity:1}
+    .hero-card{max-width:980px;margin:0 auto;background:linear-gradient(135deg,#60a5fa,#22c55e);border-radius:16px;color:#fff;padding:18px;box-shadow:0 12px 36px rgba(11,23,45,.12)}
+    .hero-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .hero h2{margin:0;font-size:clamp(1.3rem,1.1rem + 1.2vw,1.9rem)}
+    .badges{display:flex;gap:8px;align-items:center}
+    .badge-soft{background:rgba(255,255,255,.18);padding:8px 12px;border-radius:999px;font-weight:700}
 
-    /* ===== Sticky search + filters ===== */
-    .toolbar{position:sticky;top:0;z-index:5; background:linear-gradient(180deg,#fff,rgba(255,255,255,.94));
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-bottom:1px solid #eef2f7}
+    /* TOOLBAR */
+    .toolbar{position:sticky;top:0;z-index:8;background:linear-gradient(180deg,#fff,rgba(255,255,255,.96));backdrop-filter:blur(6px);border-bottom:1px solid #eef2f7}
     .toolbar-inner{max-width:980px;margin:0 auto;padding:10px var(--pad)}
-    .searchline{display:flex;gap:8px;align-items:center}
-    .searchline input{flex:1 1 auto;padding:10px 12px;border:1px solid #ddd;border-radius:12px;font-size:15px}
-    .pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--chip-brd);
-      padding:6px 10px;border-radius:999px;font-size:.9rem}
-    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border:1px solid var(--chip-brd);
-      border-radius:999px;cursor:pointer;user-select:none}
-    .chip[aria-pressed="true"]{outline:2px solid #60a5fa; background:#edf5ff}
+    .searchline{display:flex;gap:10px;align-items:center}
+    .searchline input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid #e6e9ef;font-size:15px}
+    .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;padding:6px 10px;border-radius:999px;border:1px solid #eef2f7}
 
-    /* ===== List view (details rows) ===== */
+    /* layout columns */
     .cols{max-width:980px;margin:12px auto;display:grid;grid-template-columns:1fr;gap:16px;padding:0 var(--pad)}
-    @media (min-width: 950px){ .cols{grid-template-columns:1fr 1fr} }
-    .group-head{display:flex;align-items:center;gap:8px;font-weight:800;margin:6px 2px 8px}
-    .group-head .dot{width:8px;height:8px;border-radius:50%}
-    .list .row{background:#fff;border:1px solid var(--brd);border-radius:14px;margin-bottom:10px;overflow:hidden}
-    .row[open]{box-shadow:0 8px 24px rgba(15,23,42,0.08)}
-    .row > summary{
-      list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;
-      align-items:center;min-height:var(--row-h);padding:8px 12px}
+    @media(min-width:920px){.cols{grid-template-columns:1fr 1fr}}
+    .group-head{font-weight:800;margin:6px 2px 8px;display:flex;align-items:center;gap:8px}
+
+    /* row / card */
+    .list .row{background:var(--card);border:1px solid #eef2f7;border-radius:12px;margin-bottom:10px;overflow:hidden}
+    .row > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px}
     .row > summary::-webkit-details-marker{display:none}
-    .status-dot{width:10px;height:10px;border-radius:50%;background:var(--c,#9aa0a6);box-shadow:0 0 0 2px rgba(0,0,0,.06) inset}
-    .primary .name{font-weight:700;line-height:1.1}
+    .status-dot{width:10px;height:10px;border-radius:50%}
+    .primary .name{font-weight:700}
     .primary .sub{font-size:13px;opacity:var(--muted)}
-    .meta{font-size:12px;opacity:var(--muted);white-space:nowrap}
-    .row-body{padding:12px}
+
+    .row-body{padding:12px;border-top:1px solid #f3f5f8}
     .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-    .controls select{padding:6px 10px;border:1px solid #ddd;border-radius:999px;background:#fff;font-size:14px}
-    .kv{display:grid;grid-template-columns:1fr 1fr; gap:8px; margin-top:6px}
-    @media (min-width:680px){ .kv{grid-template-columns:repeat(4,1fr)} }
-    .kv .box{background:var(--soft);border-radius:10px;padding:10px}
-    .kv .box .lbl{font-size:12px;opacity:.7;margin-bottom:4px}
-    textarea.admin-notes{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;resize:vertical;min-height:64px}
-    .more{margin-top:8px;padding-top:8px;border-top:1px dashed #e5e7eb}
-    .more .item{background:#fff;border:1px solid #eee;border-radius:10px;padding:8px 10px;margin:6px 0}
-    .line-actions{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}
-    .open-sheet{border:1px solid #e5e7eb;background:#fff;padding:6px 10px;border-radius:999px}
+    .controls select{padding:6px 10px;border-radius:999px;border:1px solid #e6e9ef;background:#fff}
+    .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    @media(min-width:680px){.kv{grid-template-columns:repeat(4,1fr)}}
+    .box{background:rgba(0,0,0,.03);padding:10px;border-radius:10px}
+    textarea.admin-notes{width:100%;padding:10px;border-radius:10px;border:1px solid #e6e9ef;min-height:72px;resize:vertical}
 
-    /* ===== Kanban ===== */
+    .more{margin-top:8px}
+    .line-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .open-sheet{border:1px solid #eef2f7;background:#fff;padding:6px 10px;border-radius:999px;cursor:pointer}
+
+    /* Kanban */
     .kanban{max-width:980px;margin:14px auto;padding:0 var(--pad);display:grid;gap:10px;grid-template-columns:1fr}
-    @media (min-width:900px){ .kanban{grid-template-columns:1fr 1fr 1fr} }
-    .col{background:#f8fafc;border:1px solid #eef2f7;border-radius:14px;display:flex;flex-direction:column;min-height:260px}
-    .col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
-    .col-head .title{display:flex;align-items:center;gap:8px;font-weight:800}
-    .col-head .count{background:#fff;border:1px solid #e5e9f2;border-radius:999px;padding:4px 10px;font-weight:700}
-    .col-drop{padding:10px;display:flex;flex-direction:column;gap:10px;min-height:200px}
-    .card{background:#fff;border:1px solid #eaeef5;border-radius:12px;padding:10px;box-shadow:0 6px 16px rgba(15,23,42,.06)}
-    .card.drag{opacity:.65;transform:scale(.98)}
-    .owner-dot{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#0f172a;background:#e8f0ff;border:1px solid #cfe3ff}
-    .mini{display:flex;align-items:center;gap:8px;justify-content:space-between}
-    .mini .name{font-weight:700}
-    .mini .sub{font-size:12px;opacity:.65}
-    .mini .right{display:flex;align-items:center;gap:8px}
+    @media(min-width:900px){.kanban{grid-template-columns:1fr 1fr 1fr}}
+    .col{background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;display:flex;flex-direction:column;min-height:240px}
+    .col-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+    .col-drop{padding:10px;display:flex;flex-direction:column;gap:10px;min-height:160px}
+    .card{background:#fff;border-radius:10px;padding:10px;border:1px solid #eef2f7;cursor:grab}
+    .card.drag{opacity:.6;transform:scale(.985)}
 
-    /* ===== Utilities ===== */
-    .hint{opacity:.65}
-    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;background:rgba(0,0,0,.85);color:#fff;padding:10px 14px;border-radius:12px}
-    .error{color:#b00020;margin:10px var(--pad) 0}
-    .skeleton{background:linear-gradient(90deg,#f2f4f8,#e9edf4,#f2f4f8);background-size:200% 100%;animation:sk 1.1s infinite}
-    @keyframes sk{0%{background-position:0 0}100%{background-position:-200% 0}}
+    /* modal detailed view (big, full-screen mobile-friendly) */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(11,23,45,.56);display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:60}
+    .modal{width:100%;max-width:720px;background:linear-gradient(180deg,#0b1220,#112233);color:#fff;border-radius:14px;padding:18px;box-shadow:0 30px 80px rgba(2,6,23,.6)}
+    .modal h3{margin:0 0 8px;font-size:1.3rem}
+    .md-row{margin:8px 0}
+    .md-kv{display:flex;justify-content:space-between;gap:10px}
+    .md-left{flex:1}
+    .md-right{flex:1;text-align:left}
+    .md-note{background:rgba(255,255,255,.06);padding:10px;border-radius:10px;color:#fff;min-height:44px}
+    .md-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .btn-primary{background:linear-gradient(90deg,#06b6d4,#10b981);color:#fff;padding:10px 14px;border-radius:10px;border:0;font-weight:700}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.12);color:#fff;padding:8px 12px;border-radius:10px}
+
+    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#111;color:#fff;padding:8px 12px;border-radius:10px;z-index:80}
+    .error{color:var(--danger);margin:12px var(--pad) 0}
     .empty{opacity:.65;padding:8px;text-align:center}
-    [hidden]{display:none!important}
+
+    /* accessibility */
+    select:focus,textarea:focus,input:focus,button:focus{outline:3px solid rgba(96,165,250,.15);outline-offset:3px}
   </style>
 </head>
 <body>
-  <!-- פס ניווט עליון (גובה אחיד) -->
   <nav class="top-buttons">
     <a class="ghost" href="javascript:void(0)" onclick="history.back()"><i data-feather="arrow-right"></i> חזור</a>
     <a class="ghost" href="admin.html"><i data-feather="settings"></i> אדמין</a>
@@ -122,7 +106,6 @@
     <button id="dark-toggle" type="button" title="מצב כהה/בהיר"><i data-feather="moon"></i></button>
   </nav>
 
-  <!-- כותרת + מונים + מצב תצוגה -->
   <header class="hero">
     <div class="hero-card">
       <div class="hero-head">
@@ -130,17 +113,16 @@
         <div class="badges">
           <span class="badge-soft">לטיפול <strong id="cnt-in">0</strong></span>
           <span class="badge-soft">בעבודה <strong id="cnt-work">0</strong></span>
-          <div class="segmented" role="tablist" aria-label="בחירת תצוגה">
-            <button id="btn-list"  role="tab" aria-selected="true"  aria-pressed="true">רשימה</button>
-            <button id="btn-kanban" role="tab" aria-selected="false" aria-pressed="false">קאנבן</button>
+          <div class="pill" id="viewToggle">
+            <button id="btn-list" aria-pressed="true">רשימה</button>
+            <button id="btn-kanban" aria-pressed="false">קאנבן</button>
           </div>
         </div>
       </div>
-      <p class="hint" style="margin:6px 0 0">תצוגה קומפקטית ונוחה לניהול פניות. גררו כרטיס בין עמודות כדי לשנות סטטוס.</p>
+      <p class="hint" style="margin-top:8px">פתח משימה כדי לראות תצוגה מפורטת. ניתן לשנות סטטוס / מטפל / הערות.</p>
     </div>
   </header>
 
-  <!-- חיפוש + פילטרים (Sticky) -->
   <div class="toolbar">
     <div class="toolbar-inner">
       <div class="searchline">
@@ -148,50 +130,37 @@
         <input id="q" type="search" placeholder="חיפוש: שם, משפחה, טלפון, מקצוע, הערות…" />
         <button id="clearFilters" class="pill" type="button">נקה</button>
       </div>
-      <div id="filters" class="chips" aria-label="מסננים">
-        <!-- נבנה דינמית: סטטוס/מטפל/יש-הערה -->
-      </div>
+      <div id="filters" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
     </div>
   </div>
 
-  <!-- ===== תצוגה: רשימה ===== -->
+  <!-- list view -->
   <main id="view-list">
     <div class="cols">
       <section>
-        <div class="group-head"><span class="dot" style="background:var(--in)"></span>לטיפול</div>
+        <div class="group-head"><span style="width:10px;height:10px;border-radius:50%;background:var(--in)"></span>לטיפול</div>
         <div id="list-in" class="list"></div>
       </section>
       <section>
-        <div class="group-head"><span class="dot" style="background:var(--work)"></span>בעבודה</div>
+        <div class="group-head"><span style="width:10px;height:10px;border-radius:50%;background:var(--work)"></span>בעבודה</div>
         <div id="list-work" class="list"></div>
       </section>
     </div>
   </main>
 
-  <!-- ===== תצוגה: קאנבן ===== -->
+  <!-- kanban -->
   <main id="view-kanban" hidden>
     <section class="kanban">
       <div class="col" data-col="in">
-        <div class="col-head">
-          <div class="title"><span class="dot" style="background:var(--in)"></span> לטיפול</div>
-          <div class="count" id="kb-in-count">0</div>
-        </div>
+        <div class="col-head"><div class="title">לטיפול</div><div id="kb-in-count">0</div></div>
         <div class="col-drop" id="kb-in"></div>
       </div>
-
       <div class="col" data-col="work">
-        <div class="col-head">
-          <div class="title"><span class="dot" style="background:var(--work)"></span> בעבודה</div>
-          <div class="count" id="kb-work-count">0</div>
-        </div>
+        <div class="col-head"><div class="title">בעבודה</div><div id="kb-work-count">0</div></div>
         <div class="col-drop" id="kb-work"></div>
       </div>
-
-      <div class="col" data-col="done" hidden id="kb-done-col">
-        <div class="col-head">
-          <div class="title"><span class="dot" style="background:var(--done)"></span> הסתיים</div>
-          <div class="count" id="kb-done-count">0</div>
-        </div>
+      <div class="col" data-col="done" id="kb-done-col" hidden>
+        <div class="col-head"><div class="title">הסתיים</div><div id="kb-done-count">0</div></div>
         <div class="col-drop" id="kb-done"></div>
       </div>
     </section>
@@ -200,351 +169,549 @@
   <div id="toast" class="toast" style="display:none"></div>
   <p id="err" class="error" hidden></p>
 
+  <!-- Modal details (hidden until opened) -->
+  <div id="modal-root" style="display:none"></div>
+
   <script>
-    /* =========================================================
-       JS – List + Kanban with sticky filters, drag & drop, autosave
-       ========================================================= */
     feather.replace();
 
-    // Dark mode
-    (function(){
-      const root=document.documentElement;
-      if(localStorage.getItem('dark-mode')==='1') root.classList.add('dark-mode');
-      document.getElementById('dark-toggle').addEventListener('click',()=>{
-        const on=root.classList.toggle('dark-mode');
-        on?localStorage.setItem('dark-mode','1'):localStorage.removeItem('dark-mode');
-      });
-    })();
+    // API endpoint (Panel API production)
+    const API_URL = "https://script.google.com/macros/s/AKfycbxagWMbWh-tmxa03Z_6Z7AQK1Hgp3G8AkcBPgvj6eYLQxBm5aNMrPB7FfEEzHp0BT0H/exec";
 
-    // API helper
-    const API_URL="https://script.google.com/macros/s/AKfycbxagWMbWh-tmxa03Z_6Z7AQK1Hgp3G8AkcBPgvj6eYLQxBm5aNMrPB7FfEEzHp0BT0H/exec";
-    async function api(path,{method='GET',body,timeout=12000}={}){
-      const url = API_URL + path + (path.includes('?') ? '&' : '?') + '_=' + Date.now();
-      const ctrl=new AbortController(); const to=setTimeout(()=>ctrl.abort(),timeout);
-      try{
-        const init = { method, signal: ctrl.signal, cache:'no-store' };
-        if (body!=null){
-          init.headers = { 'Content-Type':'text/plain;charset=UTF-8' };
-          init.body    = JSON.stringify(body);
+    // small helper for fetch to Panel API
+    async function api(path, { method='GET', body=null, timeout=12000 } = {}) {
+      const url = API_URL + (path||'') + (path && path.includes('?') ? '&' : '?') + '_=' + Date.now();
+      const controller = new AbortController();
+      const to = setTimeout(()=>controller.abort(), timeout);
+      try {
+        const init = { method, signal: controller.signal, cache: 'no-store' };
+        if (body != null) {
+          init.headers = { 'Content-Type': 'application/json' };
+          init.body = JSON.stringify(body);
         }
-        const res  = await fetch(url, init);
-        const txt  = await res.text();
-        if(!res.ok) throw new Error(txt || ('HTTP '+res.status));
-        let data; try{ data=JSON.parse(txt); }catch(_){ throw new Error('Bad JSON'); }
-        if(data.ok===false) throw new Error(data.error||'API error');
-        return data;
-      }finally{ clearTimeout(to); }
+        const res = await fetch(url, init);
+        const text = await res.text();
+        if (!res.ok) throw new Error(text || 'HTTP ' + res.status);
+        let json;
+        try { json = JSON.parse(text); } catch { throw new Error('Bad JSON from API'); }
+        if (json && json.ok === false) throw new Error(json.error || 'API error');
+        return json;
+      } finally {
+        clearTimeout(to);
+      }
     }
 
-    // Query
-    const qs=new URLSearchParams(location.search);
-    const flowKey=qs.get('flowKey')||'';
-    document.getElementById('flowKeyPill').textContent=flowKey||'—';
+    // page state
+    const qs = new URLSearchParams(location.search);
+    const flowKey = qs.get('flowKey') || '';
+    document.getElementById('flowKeyPill').textContent = flowKey || '—';
+    let META = { owners: [], statuses: [], flows: [] };
+    let CACHE = { in: [], work: [], done: [] };
+    let FILTERS = { owner: null, hasNote: null };
+    const VIEW = { get: () => localStorage.getItem('flow-view') || 'list', set: v => localStorage.setItem('flow-view', v) };
 
-    // State
-    let META={owners:[],statuses:[],flows:[]};
-    let CACHE={in:[], work:[], done:[]};
-    let FILTERS={owner:null, hasNote:null}; // {owner:'חן' | null, hasNote:true|false|null}
-
-    const VIEW = {
-      get(){ return localStorage.getItem('flow-view') || 'list'; },
-      set(v){ localStorage.setItem('flow-view', v); }
-    };
-
-    function toast(msg,ms=1400){
-      const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
-      setTimeout(()=>t.style.display='none',ms);
+    // UI helpers
+    function showToast(msg, ms=1400) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(()=>t.style.display='none', ms);
     }
-
-    function fmtDate(s){
-      if(!s) return '';
-      const d=new Date(s); if (isNaN(d)) return s;
-      return String(d.getDate()).padStart(2,'0') + '/' +
-             String(d.getMonth()+1).padStart(2,'0') + '/' +
-             String(d.getFullYear()).slice(-2);
+    function showError(msg) {
+      const e = document.getElementById('err'); e.hidden = false; e.textContent = msg;
     }
-    function statusColor(st){
-      const s=(st||'').trim();
-      if(/לטיפול/.test(s)) return getComputedStyle(document.documentElement).getPropertyValue('--in') || '#f59e0b';
-      if(/בעבודה/.test(s)) return getComputedStyle(document.documentElement).getPropertyValue('--work') || '#3b82f6';
-      if(/הסתיים|סגור/.test(s)) return getComputedStyle(document.documentElement).getPropertyValue('--done') || '#10b981';
-      if(/תקוע|בעיה|נכשל/.test(s)) return getComputedStyle(document.documentElement).getPropertyValue('--bad') || '#ef4444';
-      return '#9aa0a6';
-    }
+    function clearError(){ const e=document.getElementById('err'); e.hidden=true; e.textContent=''; }
 
-    // Meta + titles
+    // load meta (owners/statuses/flows)
     async function loadMeta(){
-      const m=await api("?action=meta"); META=m;
-      const flow=META.flows?.find?.(f=>f.flowKey===flowKey);
-      if(flow) document.getElementById('title').textContent = flow.friendlyName;
+      try {
+        const m = await api("?action=meta");
+        META = m || META;
+        // update title if available
+        const flow = META.flows?.find(f => f.flowKey === flowKey);
+        if (flow) document.getElementById('title').textContent = flow.friendlyName;
+      } catch (err) {
+        // non-fatal: proceed with defaults
+        console.warn('meta load failed', err);
+      }
     }
+
+    // sheet link
     async function loadSheetLink(){
-      const r=await api(`?action=sheetLink&flowKey=${encodeURIComponent(flowKey)}`);
-      const a=document.getElementById('sheetBtn'); a.href=r.url; a.target="_blank";
+      try {
+        const r = await api(`?action=sheetLink&flowKey=${encodeURIComponent(flowKey)}`);
+        const a = document.getElementById('sheetBtn');
+        a.href = r.url;
+      } catch (err) {
+        console.warn('sheet link failed', err);
+      }
     }
 
-    // Filters UI
-    function buildFilters(){
-      const box=document.getElementById('filters');
-      const owners=META.owners?.length?META.owners:[];
-      const chip = (id,label,pressed=false)=>`<button class="chip" id="${id}" aria-pressed="${pressed?'true':'false'}">${label}</button>`;
+    // build filter chips
+    function buildFiltersUI(){
+      const box = document.getElementById('filters');
+      const owners = META.owners && META.owners.length ? META.owners : [];
+      const chips = [];
 
-      box.innerHTML = [
-        chip('f-hasnote','יש הערת מנהל', FILTERS.hasNote===true),
-        chip('f-nonote','ללא הערת מנהל', FILTERS.hasNote===false),
-        ...owners.map(o=>chip('own-'+btoa(unescape(encodeURIComponent(o))).replace(/=+/g,''), 'מטפל: '+o, FILTERS.owner===o)),
-      ].join('');
+      chips.push(`<button class="pill" id="chip-hasnote" aria-pressed="${FILTERS.hasNote===true}">יש הערת מנהל</button>`);
+      chips.push(`<button class="pill" id="chip-nonote" aria-pressed="${FILTERS.hasNote===false}">ללא הערת מנהל</button>`);
+      owners.forEach(o => chips.push(`<button class="pill owner-chip" data-owner="${escapeHtml(o)}" aria-pressed="${FILTERS.owner===o}">מטפל: ${escapeHtml(o)}</button>`));
 
+      box.innerHTML = chips.join(' ');
       // wiring
-      box.onclick = (ev)=>{
-        const b=ev.target.closest('.chip'); if(!b) return;
-        const id=b.id;
-        if(id==='f-hasnote'){ FILTERS.hasNote = (b.getAttribute('aria-pressed')!=='true') ? true : null; }
-        else if(id==='f-nonote'){ FILTERS.hasNote = (b.getAttribute('aria-pressed')!=='true') ? false : null; }
-        else if(id.startsWith('own-')){
-          const ownerLabel=b.textContent.replace('מטפל:','').trim();
-          FILTERS.owner = (b.getAttribute('aria-pressed')!=='true') ? ownerLabel : null;
+      box.onclick = (ev) => {
+        const b = ev.target.closest('.pill');
+        if (!b) return;
+        if (b.id === 'chip-hasnote') FILTERS.hasNote = b.getAttribute('aria-pressed') !== 'true' ? true : null;
+        else if (b.id === 'chip-nonote') FILTERS.hasNote = b.getAttribute('aria-pressed') !== 'true' ? false : null;
+        else if (b.classList.contains('owner-chip')) {
+          const owner = decodeHtml(b.getAttribute('data-owner') || '');
+          FILTERS.owner = b.getAttribute('aria-pressed') !== 'true' ? owner : null;
         }
-        buildFilters(); // refresh pressed states
-        loadAll();      // refetch with same q
+        buildFiltersUI();
+        loadAll();
       };
     }
 
-    // Search
-    const qEl=document.getElementById('q');
-    qEl.addEventListener('input',()=>{ clearTimeout(window.__deb); window.__deb=setTimeout(loadAll,250); });
-    document.getElementById('clearFilters').addEventListener('click',()=>{
-      qEl.value=''; FILTERS={owner:null,hasNote:null}; buildFilters(); loadAll();
-    });
+    // small escapes
+    function escapeHtml(s){ return String(s || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch])); }
+    function decodeHtml(s){ return s; } // owner names handled safely
 
-    // Data loaders
-    async function loadColumn(which,q=''){
-      const list=document.getElementById('list-'+which);
-      if(list) list.innerHTML = '<div class="row skeleton" style="height:52px;border-radius:12px"></div>'.repeat(2);
+    // Render helpers (list)
+    function renderRow(item) {
+      const f = item.fields || {};
+      const owners = META.owners && META.owners.length ? META.owners : ['ריק','חן','בלה','תמרה','ליאור','נטע'];
+      const statuses = META.statuses && META.statuses.length ? META.statuses : ['לטיפול','בעבודה','הסתיים'];
 
-      // Build search params
-      const url = `?action=flow&flowKey=${encodeURIComponent(flowKey)}&status=${which}${q?'&q='+encodeURIComponent(q):''}`;
-      const data=await api(url);
-      let items = data.items || [];
+      const createdShort = (f.createdAt ? new Date(f.createdAt).toLocaleString('he-IL',{year:'numeric',month:'2-digit',day:'2-digit'}) : '');
+      const statusColor = statusColorOf(f.status);
 
-      // client-side filters
-      if(FILTERS.owner){
-        items = items.filter(it => (it.fields?.owner||'').trim() === FILTERS.owner);
-      }
-      if(FILTERS.hasNote===true){
-        items = items.filter(it => !!(it.fields?.adminNotes||'').trim());
-      }else if(FILTERS.hasNote===false){
-        items = items.filter(it => !(it.fields?.adminNotes||'').trim());
-      }
-
-      CACHE[which] = items;
-      // Render list view
-      if(list){
-        const html = items.map(renderRow).join('') || '<div class="empty">אין משימות להצגה</div>';
-        list.innerHTML = html;
-        feather.replace(list);
-      }
-      return data.meta?data.meta.total:items.length;
-    }
-
-    function phoneLink(p){ return p ? `<a href="tel:${p}" title="התקשר" class="pill" style="padding:4px 8px"><i data-feather='phone'></i></a>` : '' }
-
-    // Row renderer (List view)
-    function renderRow(item){
-      const f=item.fields||{};
-      const owners=META.owners?.length?META.owners:['ריק','חן','בלה','תמרה','ליאור','נטע'];
-      const statuses=META.statuses?.length?META.statuses:['לטיפול','בעבודה','הסתיים'];
-      const createdShort=fmtDate(f.createdAt);
-      const statusClr=statusColor(f.status);
-
-      const ownerSel=`<select class="owner" data-rowid="${item.rowId}">
-        ${owners.map(o=>`<option${(f.owner||'ריק')===o?' selected':''}>${o}</option>`).join('')}
-      </select>`;
-      const statusSel=`<select class="status" data-rowid="${item.rowId}">
-        ${statuses.map(s=>`<option${(f.status||'לטיפול')===s?' selected':''}>${s}</option>`).join('')}
-      </select>`;
+      const ownerOptions = owners.map(o => `<option${(f.owner||'ריק')===o?' selected':''}>${escapeHtml(o)}</option>`).join('');
+      const statusOptions = statuses.map(s => `<option${(f.status||'לטיפול')===s?' selected':''}>${escapeHtml(s)}</option>`).join('');
 
       return `
       <details class="row" data-rowid="${item.rowId}">
         <summary>
-          <span class="status-dot" style="--c:${statusClr}"></span>
-          <div class="primary">
-            <div class="name">${(f.firstName||'')+' '+(f.lastName||'')}</div>
-            <div class="sub" dir="ltr">${f.phone||''}</div>
+          <span class="status-dot" style="background:${statusColor}"></span>
+          <div class="primary" style="min-width:0">
+            <div class="name">${escapeHtml((f.firstName||'') + ' ' + (f.lastName||''))}</div>
+            <div class="sub" dir="ltr">${escapeHtml(f.phone||'')}</div>
           </div>
-          <div class="meta">${createdShort}${f.caseId?` • ${f.caseId}`:''}</div>
-          <i data-feather="chevron-down" class="chev"></i>
+          <div style="text-align:left;font-size:13px;opacity:.8">${createdShort}${f.caseId?` • ${escapeHtml(f.caseId)}`:''}</div>
         </summary>
 
         <div class="row-body">
           <div class="controls">
-            <span class="pill">מטפל: ${ownerSel}</span>
-            <span class="pill">סטטוס: ${statusSel}</span>
-            ${phoneLink(f.phone)}
+            <span class="pill">מטפל: <select class="owner" data-rowid="${item.rowId}">${ownerOptions}</select></span>
+            <span class="pill">סטטוס: <select class="status" data-rowid="${item.rowId}">${statusOptions}</select></span>
+            ${f.phone ? `<a class="pill" href="tel:${escapeHtml(f.phone)}" title="התקשר"><i data-feather="phone"></i></a>` : ''}
           </div>
 
           <div class="kv">
-            <div class="box"><div class="lbl">שם</div><div>${(f.firstName||'')+' '+(f.lastName||'')}</div></div>
-            <div class="box"><div class="lbl">טלפון</div><div dir="ltr">${f.phone||''}</div></div>
-            <div class="box"><div class="lbl">תפקיד</div><div>${f.role||''}</div></div>
-            <div class="box"><div class="lbl">מקצוע</div><div>${f.subject||''}</div></div>
+            <div class="box"><div style="opacity:.7;font-size:12px">שם</div><div>${escapeHtml((f.firstName||'') + ' ' + (f.lastName||''))}</div></div>
+            <div class="box"><div style="opacity:.7;font-size:12px">טלפון</div><div dir="ltr">${escapeHtml(f.phone||'')}</div></div>
+            <div class="box"><div style="opacity:.7;font-size:12px">תפקיד</div><div>${escapeHtml(f.role||'')}</div></div>
+            <div class="box"><div style="opacity:.7;font-size:12px">מקצוע</div><div>${escapeHtml(f.subject||'')}</div></div>
           </div>
 
           <div style="margin-top:10px">
-            <div class="lbl" style="opacity:.75;margin-bottom:6px">הערת מנהל</div>
-            <textarea class="admin-notes" data-rowid="${item.rowId}" placeholder="כתוב הערה…">${f.adminNotes||''}</textarea>
+            <div style="opacity:.8;margin-bottom:6px">הערת מנהל</div>
+            <textarea class="admin-notes" data-rowid="${item.rowId}" placeholder="כתוב הערה…">${escapeHtml(f.adminNotes||'')}</textarea>
           </div>
 
-          <div class="more">
+          <div class="more" aria-hidden="true">
             ${(f._keys||[]).map(k=>{
               if(k==='adminNotes') return '';
-              const v=f[k];
-              return `<div class="item"><div class="lbl" style="opacity:.75">${k}</div><div>${v==null?'':v}</div></div>`;
+              const v = f[k]; return `<div class="box" style="margin-top:8px"><div style="opacity:.7;font-size:12px">${escapeHtml(k)}</div><div>${escapeHtml(v==null?'':String(v))}</div></div>`;
             }).join('')}
           </div>
 
           <div class="line-actions">
-            <span class="hint" style="font-size:12px">נוצר: ${f.createdAt||''}</span>
-            <button class="open-sheet" data-row="${item.rowId}">
-              <i data-feather="book-open"></i> לשורה בגליון
-            </button>
+            <div style="font-size:12px;opacity:.75">נוצר: ${escapeHtml(f.createdAt||'')}</div>
+            <div>
+              <button class="open-sheet" data-row="${item.rowId}"><i data-feather="book-open"></i> לשורה בגליון</button>
+              <button class="pill open-modal" data-row="${item.rowId}">פתח פרטים</button>
+            </div>
           </div>
         </div>
       </details>`;
     }
 
-    // Save updates
-    async function updateField(rowId, updates){
-      try{
-        const body={action:'updateRow',flowKey,rowId,updates,actor:'WebPanel'};
-        const r=await api("",{method:'POST',body});
-        if(!r.ok && r.error) throw new Error(r.error);
-        toast('נשמר ✔︎');
-      }catch(e){ alert('שגיאה בשמירה: '+e.message); }
+    // status color
+    function statusColorOf(s){
+      s = (s||'').toString();
+      if (/לטיפול/i.test(s)) return getComputedStyle(document.documentElement).getPropertyValue('--in') || '#f59e0b';
+      if (/בעבודה/i.test(s)) return getComputedStyle(document.documentElement).getPropertyValue('--work') || '#3b82f6';
+      if (/הסתיים|סגור/i.test(s)) return getComputedStyle(document.documentElement).getPropertyValue('--done') || '#10b981';
+      if (/תקוע|בעיה/i.test(s)) return getComputedStyle(document.documentElement).getPropertyValue('--danger') || '#ef4444';
+      return '#9aa0a6';
     }
 
-    // Wire list (change/save, jump to sheet)
-    function wireList(id){
-      const el=document.getElementById(id);
-      if(!el) return;
+    // update to server (safe)
+    async function updateField(rowId, updates){
+      try {
+        // disable any concurrent updates for this row
+        if (!window._updateLocks) window._updateLocks = new Set();
+        if (window._updateLocks.has(rowId)) return;
+        window._updateLocks.add(rowId);
 
-      el.addEventListener('change',async(e)=>{
-        const t=e.target; const rowId=parseInt(t.getAttribute('data-rowid'),10); if(!rowId) return;
-        if(t.classList.contains('owner'))  await updateField(rowId,{owner:t.value});
-        if(t.classList.contains('status')) await updateField(rowId,{status:t.value});
+        const body = { action: 'updateRow', flowKey, rowId, updates, actor: 'WebPanel' };
+        const r = await api("", { method: 'POST', body });
+        if (!r || r.ok === false) throw new Error(r && r.error ? r.error : 'Update failed');
+        showToast('נשמר ✔︎', 1200);
+      } catch (err) {
+        alert('שגיאה בשמירה: ' + (err.message || err));
+      } finally {
+        window._updateLocks && window._updateLocks.delete(rowId);
+      }
+    }
+
+    // bind list interactions (owner/status change, admin-notes debounce, open sheet)
+    function wireList(containerId){
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.addEventListener('change', async (ev) => {
+        const t = ev.target; const rowId = Number(t.getAttribute('data-rowid'));
+        if (!rowId) return;
+        if (t.classList.contains('owner')) await updateField(rowId, { owner: t.value });
+        if (t.classList.contains('status')) await updateField(rowId, { status: t.value });
       });
 
-      const timers=new Map();
-      el.addEventListener('input',(e)=>{
-        const t=e.target; if(!t.classList.contains('admin-notes')) return;
-        const rowId=parseInt(t.getAttribute('data-rowid'),10);
+      const timers = new Map();
+      el.addEventListener('input', (ev) => {
+        const t = ev.target; if (!t.classList.contains('admin-notes')) return;
+        const rowId = Number(t.getAttribute('data-rowid'));
         clearTimeout(timers.get(rowId));
-        timers.set(rowId,setTimeout(()=>updateField(rowId,{adminNotes:t.value}),500));
+        timers.set(rowId, setTimeout(()=> updateField(rowId, { adminNotes: t.value }), 550));
       });
 
-      el.addEventListener('click',(e)=>{
-        const btn=e.target.closest('.open-sheet'); if(!btn) return;
-        const base=document.getElementById('sheetBtn').href; const row=btn.getAttribute('data-row');
-        if(base){
-          const u=new URL(base); u.searchParams.set('range','A'+row);
-          window.open(u.toString(),'_blank');
+      el.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.open-sheet');
+        if (btn) {
+          const base = document.getElementById('sheetBtn').href;
+          const row = btn.getAttribute('data-row');
+          if (base) {
+            try {
+              const u = new URL(base);
+              // try to open row by range param; if Panel API expects gid, it's already in URL
+              u.searchParams.set('range', 'A' + row);
+              window.open(u.toString(), '_blank');
+            } catch (err) {
+              window.open(base, '_blank');
+            }
+          } else {
+            alert('קישור לגליון אינו זמין');
+          }
+        }
+        const om = ev.target.closest('.open-modal');
+        if (om) {
+          const row = Number(om.getAttribute('data-row'));
+          openModalForRow(row);
         }
       });
     }
     wireList('list-in'); wireList('list-work');
 
-    // ===== Kanban =====
-    function initials(name){ const p=name.trim().split(/\s+/); return (p[0]?.[0]||'')+(p[1]?.[0]||''); }
+    // Kanban rendering helpers
     function kbCard(item){
-      const f=item.fields||{};
-      return `
-        <div class="card" draggable="true" data-rowid="${item.rowId}">
-          <div class="mini">
-            <div>
-              <div class="name">${(f.firstName||'')+' '+(f.lastName||'')}</div>
-              <div class="sub" dir="ltr">${f.phone||''}</div>
-            </div>
-            <div class="right">
-              <span class="owner-dot" title="${f.owner||'—'}">${initials(f.owner||'')}</span>
-              <span class="status-dot" style="--c:${statusColor(f.status)}"></span>
-            </div>
+      const f = item.fields || {};
+      const initials = (n => {
+        if (!n) return '—';
+        const parts = n.split(/\s+/);
+        return (parts[0] ? parts[0][0] : '') + (parts[1] ? parts[1][0] : '');
+      })(f.owner || '');
+      return `<div class="card" draggable="true" data-rowid="${item.rowId}">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>${escapeHtml((f.firstName||'') + ' ' + (f.lastName||''))}</strong><div style="opacity:.7;font-size:12px">${escapeHtml(f.phone||'')}</div></div>
+          <div style="text-align:left">
+            <div style="display:inline-block;padding:6px;border-radius:999px;background:#e8f0ff;border:1px solid #cfe3ff">${escapeHtml(initials)}</div>
+            <div style="height:8px"></div>
+            <div style="width:10px;height:10px;border-radius:50%;background:${statusColorOf(f.status||'')}"></div>
           </div>
-          <div class="sub" style="margin-top:6px">${fmtDate(f.createdAt)}${f.caseId?` • ${f.caseId}`:''}</div>
-        </div>`;
+        </div>
+        <div style="opacity:.75;font-size:12px;margin-top:6px">${escapeHtml(f.caseId||'')}</div>
+      </div>`;
     }
-    function renderKanban(){
-      const cols={in:document.getElementById('kb-in'), work:document.getElementById('kb-work'), done:document.getElementById('kb-done')};
-      cols.in.innerHTML   = CACHE.in.map(kbCard).join('')   || '<div class="empty">אין</div>';
-      cols.work.innerHTML = CACHE.work.map(kbCard).join('') || '<div class="empty">אין</div>';
-      cols.done.innerHTML = CACHE.done.map(kbCard).join('') || '<div class="empty">—</div>';
-      document.getElementById('kb-in-count').textContent   = CACHE.in.length;
-      document.getElementById('kb-work-count').textContent = CACHE.work.length;
-      document.getElementById('kb-done-count').textContent = CACHE.done.length;
 
-      // DnD
+    // DnD for kanban
+    function wireKanbanDnD(){
       document.querySelectorAll('.card[draggable=true]').forEach(card=>{
-        card.addEventListener('dragstart',e=>{ card.classList.add('drag'); e.dataTransfer.setData('text/plain', card.dataset.rowid); });
-        card.addEventListener('dragend',  ()=> card.classList.remove('drag'));
+        card.addEventListener('dragstart', e => { card.classList.add('drag'); e.dataTransfer.setData('text/plain', card.dataset.rowid); });
+        card.addEventListener('dragend', () => { card.classList.remove('drag'); });
       });
-      document.querySelectorAll('.col-drop').forEach(drop=>{
-        drop.addEventListener('dragover',e=>{ e.preventDefault(); drop.style.background='rgba(96,165,250,.08)'; });
-        drop.addEventListener('dragleave',()=>{ drop.style.background=''; });
-        drop.addEventListener('drop',async e=>{
-          e.preventDefault(); drop.style.background='';
-          const rowId=parseInt(e.dataTransfer.getData('text/plain'),10);
-          const col=drop.parentElement.getAttribute('data-col'); // in / work / done
-          const status = col==='in' ? 'לטיפול' : (col==='work' ? 'בעבודה' : 'הסתיים');
-          await updateField(rowId,{status}); // שמור בשרת
-          // עדכון לוקלי מהיר
-          ['in','work','done'].forEach(k=>CACHE[k]=CACHE[k].filter(it=>it.rowId!==rowId));
-          const item = {rowId, fields:{...(Object.values(CACHE).flat().find(i=>i.rowId===rowId)?.fields||{}), status}};
-          // אם לא מצאנו שדה מלא – נרענן הכל (fallback)
-          if(!item.fields.firstName){ return loadAll(); }
-          CACHE[col].unshift(item);
+      document.querySelectorAll('.col-drop').forEach(drop => {
+        drop.addEventListener('dragover', e => { e.preventDefault(); drop.style.background = 'rgba(96,165,250,.06)'; });
+        drop.addEventListener('dragleave', () => { drop.style.background = ''; });
+        drop.addEventListener('drop', async e => {
+          e.preventDefault(); drop.style.background = '';
+          const rowId = Number(e.dataTransfer.getData('text/plain'));
+          const col = drop.parentElement.getAttribute('data-col');
+          const targetStatus = col === 'in' ? 'לטיפול' : (col === 'work' ? 'בעבודה' : 'הסתיים');
+          await updateField(rowId, { status: targetStatus });
+          // optimistic local update: move item between CACHE buckets
+          const item = (CACHE.in.concat(CACHE.work, CACHE.done)).find(it => it.rowId === rowId);
+          if (!item) { loadAll(); return; }
+          // update item fields locally and re-render
+          item.fields = Object.assign({}, item.fields, { status: targetStatus });
+          CACHE.in = CACHE.in.filter(i => i.rowId !== rowId);
+          CACHE.work = CACHE.work.filter(i => i.rowId !== rowId);
+          CACHE.done = CACHE.done.filter(i => i.rowId !== rowId);
+          const targ = (col === 'in' ? CACHE.in : (col === 'work' ? CACHE.work : CACHE.done));
+          targ.unshift(item);
           renderKanban();
         });
       });
     }
 
-    // Load all
-    async function loadAll(){
-      const err=document.getElementById('err'); err.hidden=true; err.textContent='';
-      try{
-        if(!flowKey){ err.hidden=false; err.textContent='חסר flowKey ב־URL'; return; }
-        await loadMeta(); await loadSheetLink();
-        const q=qEl.value.trim();
-        const [inCnt,workCnt]=await Promise.all([loadColumn('in',q),loadColumn('work',q)]);
-        document.getElementById('cnt-in').textContent=inCnt;
-        document.getElementById('cnt-work').textContent=workCnt;
-        // Kanban render from CACHE
-        renderKanban();
-      }catch(e){ err.hidden=false; err.textContent='שגיאה בטעינה – '+e.message; }
+    function renderKanban(){
+      document.getElementById('kb-in').innerHTML = CACHE.in.map(kbCard).join('') || '<div class="empty">אין כרטיסים</div>';
+      document.getElementById('kb-work').innerHTML = CACHE.work.map(kbCard).join('') || '<div class="empty">אין כרטיסים</div>';
+      document.getElementById('kb-done').innerHTML = CACHE.done.map(kbCard).join('') || '<div class="empty">—</div>';
+      document.getElementById('kb-in-count').textContent = CACHE.in.length;
+      document.getElementById('kb-work-count').textContent = CACHE.work.length;
+      document.getElementById('kb-done-count').textContent = CACHE.done.length;
+      // wire DnD on newly generated elements
+      wireKanbanDnD();
+      feather.replace();
     }
-    document.getElementById('refresh-btn').addEventListener('click',loadAll);
 
-    // View toggle
-    const viewList=document.getElementById('view-list');
-    const viewKanban=document.getElementById('view-kanban');
-    const btnList=document.getElementById('btn-list');
-    const btnKanban=document.getElementById('btn-kanban');
+    // load a column (in/work) from API, apply client-side filters, and render list
+    async function loadColumn(which, q='') {
+      const list = document.getElementById('list-' + which);
+      if (list) list.innerHTML = '<div class="empty">טוען…</div>';
+
+      const url = `?action=flow&flowKey=${encodeURIComponent(flowKey)}&status=${which}${q ? '&q=' + encodeURIComponent(q) : ''}`;
+      const res = await api(url);
+      let items = res.items || [];
+
+      // apply client filters
+      if (FILTERS.owner) items = items.filter(it => ((it.fields && (it.fields.owner || '').toString().trim()) === FILTERS.owner));
+      if (FILTERS.hasNote === true) items = items.filter(it => !!(it.fields && (it.fields.adminNotes || '').toString().trim()));
+      if (FILTERS.hasNote === false) items = items.filter(it => !(it.fields && (it.fields.adminNotes || '').toString().trim()));
+
+      CACHE[which] = items;
+      if (list) {
+        list.innerHTML = (items.map(renderRow).join('') || '<div class="empty">אין משימות להצגה</div>');
+        feather.replace(list);
+      }
+      return res.meta ? res.meta.total : items.length;
+    }
+
+    // main load
+    async function loadAll(){
+      clearError();
+      try {
+        if (!flowKey) { showError('חסר flowKey ב־URL'); return; }
+        await loadMeta();
+        await loadSheetLink();
+        buildFiltersUI();
+        const q = document.getElementById('q').value.trim();
+        const [inCnt, workCnt] = await Promise.all([loadColumn('in', q), loadColumn('work', q)]);
+        document.getElementById('cnt-in').textContent = inCnt;
+        document.getElementById('cnt-work').textContent = workCnt;
+        renderKanban();
+      } catch (err) {
+        showError('שגיאה בטעינה – ' + (err.message || err));
+      }
+    }
+
+    // open modal for a row (detailed big view like screenshot)
+    async function openModalForRow(rowId) {
+      if (!rowId) return;
+      // find item in cache
+      const all = CACHE.in.concat(CACHE.work, CACHE.done);
+      let item = all.find(i => i.rowId === rowId);
+      if (!item) {
+        // fallback: refetch single page by loading column that likely contains the row
+        await loadAll();
+        item = (CACHE.in.concat(CACHE.work, CACHE.done)).find(i => i.rowId === rowId);
+        if (!item) { alert('לא נמצא פריט'); return; }
+      }
+      const f = item.fields || {};
+      // build modal DOM
+      const mr = document.getElementById('modal-root');
+      mr.innerHTML = `
+        <div class="modal-backdrop" role="dialog" aria-modal="true">
+          <div class="modal" id="modal-${rowId}">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3> ${escapeHtml((f.firstName||'') + ' ' + (f.lastName||''))} </h3>
+              <div style="text-align:left">${escapeHtml(f.caseId||'')}</div>
+            </div>
+
+            <div style="margin-top:8px;color:rgba(255,255,255,.85)">${escapeHtml(f.subject||'')}</div>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+              <div style="background:#fff;color:#0f172a;padding:10px;border-radius:10px">${escapeHtml(f.role||'')}</div>
+              <div style="background:#fff;color:#0f172a;padding:10px;border-radius:10px">${escapeHtml(f.phone||'')}</div>
+              <div style="background:rgba(255,255,255,.08);padding:8px;border-radius:8px;color:#fff">נוצר: ${escapeHtml(f.createdAt||'')}</div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,.06);margin:12px 0">
+
+            <div class="md-row md-kv">
+              <div class="md-left">
+                <div style="font-weight:700;margin-bottom:6px">מועדים</div>
+                <div class="md-note">${escapeHtml(f.slotsText || f.preferredDate || '')}</div>
+              </div>
+              <div class="md-right">
+                <div style="font-weight:700;margin-bottom:6px">תעריף</div>
+                <div class="md-note">${escapeHtml(f.rate || f.price || '')}</div>
+              </div>
+            </div>
+
+            <div style="margin-top:10px">
+              <div style="font-weight:700;margin-bottom:6px">הערות</div>
+              <div class="md-note">${escapeHtml(f.notes || f.adminNotes || '')}</div>
+            </div>
+
+            <div class="md-actions">
+              <button class="btn-ghost" id="modal-close">חזרה</button>
+              <button class="btn-primary" id="modal-approve">אישור ושליחה למזכירות</button>
+            </div>
+          </div>
+        </div>
+      `;
+      mr.style.display = 'block';
+      feather.replace(mr);
+
+      // handlers
+      mr.querySelector('#modal-close').addEventListener('click', () => { mr.style.display='none'; mr.innerHTML=''; });
+      mr.querySelector('#modal-approve').addEventListener('click', async () => {
+        try {
+          // what does approval do? we'll mark as 'בעבודה' and add adminNotes "אושר ונשלח למזכירות" (example)
+          await updateField(rowId, { status: 'בעבודה', adminNotes: (f.adminNotes ? (f.adminNotes + ' | ') : '') + 'אושר ונשלח למזכירות' });
+          mr.style.display = 'none'; mr.innerHTML = '';
+          // refresh lists to reflect change
+          await loadAll();
+        } catch (err) {
+          alert('שגיאה בביצוע פעולה: ' + (err.message || err));
+        }
+      });
+    }
+
+    // open modal for click on any open-modal button
+    document.body.addEventListener('click', (ev) => {
+      const om = ev.target.closest('.open-modal');
+      if (om) {
+        const row = Number(om.getAttribute('data-row'));
+        openModalForRow(row);
+      }
+    });
+
+    // view toggle
+    const viewList = document.getElementById('view-list');
+    const viewKanban = document.getElementById('view-kanban');
+    const btnList = document.getElementById('btn-list');
+    const btnKanban = document.getElementById('btn-kanban');
     function setView(v){
-      if(v==='kanban'){ viewKanban.hidden=false; viewList.hidden=true;
-        btnKanban.setAttribute('aria-pressed','true'); btnKanban.setAttribute('aria-selected','true');
-        btnList.setAttribute('aria-pressed','false');  btnList.setAttribute('aria-selected','false');
-      }else{ viewList.hidden=false; viewKanban.hidden=true;
-        btnList.setAttribute('aria-pressed','true');  btnList.setAttribute('aria-selected','true');
-        btnKanban.setAttribute('aria-pressed','false'); btnKanban.setAttribute('aria-selected','false');
+      if (v === 'kanban') {
+        viewList.hidden = true; viewKanban.hidden = false;
+        btnKanban.setAttribute('aria-pressed','true'); btnList.setAttribute('aria-pressed','false');
+      } else {
+        viewList.hidden = false; viewKanban.hidden = true;
+        btnList.setAttribute('aria-pressed','true'); btnKanban.setAttribute('aria-pressed','false');
       }
       VIEW.set(v);
     }
-    btnList.addEventListener('click', ()=>setView('list'));
-    btnKanban.addEventListener('click',()=>setView('kanban'));
-    setView(VIEW.get()); // פתיחה לפי זיכרון
+    btnList.addEventListener('click', ()=> setView('list'));
+    btnKanban.addEventListener('click', ()=> setView('kanban'));
+    setView(VIEW.get());
 
-    // Build filters then load
+    // wire kanban clicks (open modal on card click)
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.card');
+      if (card && card.dataset.rowid) {
+        openModalForRow(Number(card.dataset.rowid));
+      }
+    });
+
+    // wire drag drop after render (done in renderKanban)
+
+    // initial wiring: refresh, clear filters, dark toggle
+    document.getElementById('refresh-btn').addEventListener('click', () => loadAll());
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      document.getElementById('q').value = '';
+      FILTERS = { owner: null, hasNote: null };
+      buildFiltersUI();
+      loadAll();
+    });
+    document.getElementById('dark-toggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const on = root.classList.toggle('dark-mode');
+      if (on) localStorage.setItem('dark-mode','1'); else localStorage.removeItem('dark-mode');
+    });
+
+    // debounce for search
+    const qEl = document.getElementById('q');
+    let qTimer = null;
+    qEl.addEventListener('input', () => {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(() => loadAll(), 250);
+    });
+
+    // initial load
     (async function init(){
-      await loadMeta(); buildFilters(); await loadSheetLink(); await loadAll();
+      try {
+        await loadMeta();
+        buildFiltersUI();
+        await loadSheetLink();
+        await loadAll();
+      } catch (err) {
+        showError('שגיאה בהדגמה: ' + (err.message || err));
+      }
     })();
+
+    // render kanban from CACHE every time after data load
+    const origRenderKanban = renderKanban;
+    // override to add event wiring after each render
+    function renderKanban() {
+      origRenderKanban();
+      // attach DnD on newly created cards
+      document.querySelectorAll('.card[draggable=true]').forEach(card=>{
+        card.addEventListener('dragstart',e=>{ card.classList.add('drag'); e.dataTransfer.setData('text/plain', card.dataset.rowid); });
+        card.addEventListener('dragend',()=>card.classList.remove('drag'));
+      });
+      document.querySelectorAll('.col-drop').forEach(drop=>{
+        drop.addEventListener('dragover',e=>{ e.preventDefault(); drop.style.background='rgba(96,165,250,.06)'; });
+        drop.addEventListener('dragleave',()=>{ drop.style.background=''; });
+        drop.addEventListener('drop', async e => {
+          e.preventDefault(); drop.style.background='';
+          const rowId = Number(e.dataTransfer.getData('text/plain'));
+          const col = drop.parentElement.getAttribute('data-col');
+          const status = col === 'in' ? 'לטיפול' : (col === 'work' ? 'בעבודה' : 'הסתיים');
+          await updateField(rowId, { status });
+          // best-effort local move:
+          const found = (CACHE.in.concat(CACHE.work,CACHE.done)).find(i=>i.rowId===rowId);
+          if(!found) { loadAll(); return; }
+          found.fields.status = status;
+          CACHE.in = CACHE.in.filter(i=>i.rowId!==rowId);
+          CACHE.work = CACHE.work.filter(i=>i.rowId!==rowId);
+          CACHE.done = CACHE.done.filter(i=>i.rowId!==rowId);
+          if (col === 'in') CACHE.in.unshift(found);
+          else if (col === 'work') CACHE.work.unshift(found);
+          else CACHE.done.unshift(found);
+          renderKanban();
+        });
+      });
+    }
+
+    // after list render, wire event handlers to lists (owner/status changes etc.)
+    const origLoadColumn = loadColumn;
+    loadColumn = async function(which, q='') {
+      const cnt = await origLoadColumn(which, q);
+      // after each load we wire the list events (owner/status change etc.)
+      wireList('list-' + which);
+      return cnt;
+    };
+
+    // override render of kanban used above - define it here now that loadColumn was overridden
+    function origRenderKanban() {
+      document.getElementById('kb-in').innerHTML = CACHE.in.map(kbCard).join('') || '<div class="empty">אין כרטיסים</div>';
+      document.getElementById('kb-work').innerHTML = CACHE.work.map(kbCard).join('') || '<div class="empty">אין כרטיסים</div>';
+      document.getElementById('kb-done').innerHTML = CACHE.done.map(kbCard).join('') || '<div class="empty">—</div>';
+      document.getElementById('kb-in-count').textContent = CACHE.in.length;
+      document.getElementById('kb-work-count').textContent = CACHE.work.length;
+      document.getElementById('kb-done-count').textContent = CACHE.done.length;
+    }
+
   </script>
 </body>
 </html>

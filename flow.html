@@ -67,27 +67,27 @@
     .row[open]{box-shadow:0 8px 24px rgba(15,23,42,0.08)}
     .row > summary{
       list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;
-      align-items:center;min-height:var(--row-h);padding:8px 12px}
+      align-items:center;min-height:var(--row-h);padding:8px 12px; text-align:right;
+    }
     .row > summary::-webkit-details-marker{display:none}
     .status-dot{width:10px;height:10px;border-radius:50%;background:var(--c,#9aa0a6);box-shadow:0 0 0 2px rgba(0,0,0,.06) inset}
-    .primary{font-weight:700;line-height:1.1}
+    .primary{ text-align:right }
+    .primary .name{font-weight:700;line-height:1.1}
+    .primary .sub{font-size:13px;opacity:var(--muted)}
     .meta{font-size:12px;opacity:var(--muted);white-space:nowrap}
-    .row-body{padding:12px}
+    .row-body{padding:12px; text-align:right}
 
-    /* ===== RTL lines (Label: Value) ===== */
-    .rtl-lines{direction:rtl;text-align:right}
-    .rtl-lines .line{display:block}
-    .rtl-lines .lbl{font-weight:700;margin-left:6px}
+    /* שורות "תווית: ערך" — מיושר לימין, מתאים למובייל */
+    .kv{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .line{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+    .line .k{font-weight:800;white-space:nowrap}
+    .line .v{flex:1 1 auto;min-width:120px}
 
-    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;justify-content:flex-start}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px; justify-content:flex-start}
     .controls select{padding:6px 10px;border:1px solid #ddd;border-radius:999px;background:#fff;font-size:14px}
-
-    .kvlines{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-    .kvline{display:block}
-    .kvline .lbl{font-weight:700;margin-left:6px}
-
     textarea.admin-notes{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;resize:vertical;min-height:64px}
     .more{margin-top:8px;padding-top:8px;border-top:1px dashed #e5e7eb}
+    .more .line{background:#fff;border:1px solid #eee;border-radius:10px;padding:8px 10px}
     .line-actions{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}
     .open-sheet{border:1px solid #e5e7eb;background:#fff;padding:6px 10px;border-radius:999px}
 
@@ -99,10 +99,12 @@
     .col-head .title{display:flex;align-items:center;gap:8px;font-weight:800}
     .col-head .count{background:#fff;border:1px solid #e5e9f2;border-radius:999px;padding:4px 10px;font-weight:700}
     .col-drop{padding:10px;display:flex;flex-direction:column;gap:10px;min-height:200px}
-    .card{background:#fff;border:1px solid #eaeef5;border-radius:12px;padding:10px;box-shadow:0 6px 16px rgba(15,23,42,.06)}
+    .card{background:#fff;border:1px solid #eaeef5;border-radius:12px;padding:10px;box-shadow:0 6px 16px rgba(15,23,42,.06); text-align:right}
     .card.drag{opacity:.65;transform:scale(.98)}
     .owner-dot{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#0f172a;background:#e8f0ff;border:1px solid #cfe3ff}
-    .mini{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+    .mini{display:flex;align-items:center;gap:8px;justify-content:space-between; text-align:right}
+    .mini .name{font-weight:700}
+    .mini .sub{font-size:12px;opacity:.65}
     .mini .right{display:flex;align-items:center;gap:8px}
 
     /* ===== Utilities ===== */
@@ -275,6 +277,30 @@
       return '#9aa0a6';
     }
 
+    // מפה של תוויות בעברית
+    const LABELS = {
+      firstName: 'שם פרטי',
+      lastName: 'שם משפחה',
+      name: 'שם',
+      phone: 'טלפון',
+      role: 'תפקיד',
+      subject: 'מקצוע',
+      owner: 'מטפל',
+      status: 'סטטוס',
+      adminNotes: 'הערת מנהל',
+      caseId: 'מזהה תיק',
+      createdAt: 'נוצר',
+      email: 'אימייל',
+      city: 'עיר',
+      address: 'כתובת',
+      grade: 'כיתה',
+      school: 'בית ספר',
+      notes: 'הערות'
+    };
+    function labelFor(k){
+      return LABELS[k] || k; // נפילה חכמה — אם המפתח כבר בעברית נשמור
+    }
+
     // Meta + titles
     async function loadMeta(){
       const m=await api("?action=meta"); META=m;
@@ -320,12 +346,6 @@
       qEl.value=''; FILTERS={owner:null,hasNote:null}; buildFilters(); loadAll();
     });
 
-    // Helper to render a single "Label: Value" line
-    function kvLine(label, value){
-      const v = (value==null || String(value).trim()==='') ? '—' : value;
-      return `<div class="kvline"><span class="lbl">${label}:</span> ${v}</div>`;
-    }
-
     // Data loaders
     async function loadColumn(which,q=''){
       const list=document.getElementById('list-'+which);
@@ -358,14 +378,19 @@
 
     function phoneLink(p){ return p ? `<a href="tel:${p}" title="התקשר" class="pill" style="padding:4px 8px"><i data-feather='phone'></i></a>` : '' }
 
-    // Row renderer (List view) — RTL + "Label: Value"
+    // עוזר ליצירת שורה "תווית: ערך"
+    function line(label, value){
+      const v = (value==null || value==='') ? '—' : value;
+      return `<div class="line"><span class="k">${label}:</span><span class="v">${v}</span></div>`;
+    }
+
+    // Row renderer (List view)
     function renderRow(item){
       const f=item.fields||{};
       const owners=META.owners?.length?META.owners:['ריק','חן','בלה','תמרה','ליאור','נטע'];
       const statuses=META.statuses?.length?META.statuses:['לטיפול','בעבודה','הסתיים'];
       const createdShort=fmtDate(f.createdAt);
       const statusClr=statusColor(f.status);
-      const fullName = ((f.firstName||'')+' '+(f.lastName||'')).trim();
 
       const ownerSel=`<select class="owner" data-rowid="${item.rowId}">
         ${owners.map(o=>`<option${(f.owner||'ריק')===o?' selected':''}>${o}</option>`).join('')}
@@ -374,50 +399,54 @@
         ${statuses.map(s=>`<option${(f.status||'לטיפול')===s?' selected':''}>${s}</option>`).join('')}
       </select>`;
 
-      // Keys to skip in the "more" section (we מציגים אותם כבר למעלה)
-      const skipMore = new Set(['adminNotes','firstName','lastName','phone','role','subject']);
+      const fullName = `${f.firstName||''} ${f.lastName||''}`.trim();
+
+      // הכנה לרשימת שדות נוספים שלא כוסו
+      const shownKeys = new Set(['firstName','lastName','phone','role','subject','adminNotes','createdAt','caseId']);
+      const extra = (f._keys||[])
+        .filter(k => !shownKeys.has(k))
+        .map(k => line(labelFor(k), f[k] ?? ''))
+        .join('');
 
       return `
-      <details class="row rtl-lines" data-rowid="${item.rowId}">
-        <summary class="rtl-lines">
+      <details class="row" data-rowid="${item.rowId}">
+        <summary>
           <span class="status-dot" style="--c:${statusClr}"></span>
-          <div class="primary rtl-lines">
-            <div class="line">${kvLine('שם', fullName)}</div>
-            <div class="line">${kvLine('טלפון', f.phone||'')}</div>
+          <div class="primary">
+            <div class="name">${fullName || '—'}</div>
+            <div class="sub">${f.phone||''}</div>
           </div>
-          <div class="meta rtl-lines">נוצר: ${createdShort}${f.caseId?` • תיק: ${f.caseId}`:''}</div>
+          <div class="meta">${createdShort}${f.caseId?` • ${f.caseId}`:''}</div>
           <i data-feather="chevron-down" class="chev"></i>
         </summary>
 
-        <div class="row-body rtl-lines">
+        <div class="row-body">
           <div class="controls">
-            <span class="pill">${kvLine('מטפל', ownerSel)}</span>
-            <span class="pill">${kvLine('סטטוס', statusSel)}</span>
+            <span class="pill">${labelFor('owner')}: ${ownerSel}</span>
+            <span class="pill">${labelFor('status')}: ${statusSel}</span>
             ${phoneLink(f.phone)}
           </div>
 
-          <div class="kvlines">
-            ${kvLine('שם', fullName)}
-            ${kvLine('טלפון', f.phone||'')}
-            ${kvLine('תפקיד', f.role||'')}
-            ${kvLine('מקצוע', f.subject||'')}
+          <div class="kv">
+            ${line('שם', fullName || '')}
+            ${line(labelFor('phone'), f.phone || '')}
+            ${line(labelFor('role'), f.role || '')}
+            ${line(labelFor('subject'), f.subject || '')}
+            ${f.caseId ? line(labelFor('caseId'), f.caseId) : ''}
+            ${line(labelFor('createdAt'), f.createdAt ? fmtDate(f.createdAt) : '')}
           </div>
 
           <div style="margin-top:10px">
-            <div class="lbl" style="opacity:.75;margin-bottom:6px">הערת מנהל</div>
+            <div class="lbl" style="opacity:.75;margin-bottom:6px">${labelFor('adminNotes')}</div>
             <textarea class="admin-notes" data-rowid="${item.rowId}" placeholder="כתוב הערה…">${f.adminNotes||''}</textarea>
           </div>
 
-          <div class="more kvlines">
-            ${(f._keys||[]).map(k=>{
-              if(skipMore.has(k)) return '';
-              const v=f[k];
-              return kvLine(k, v==null?'':v);
-            }).join('')}
+          <div class="more">
+            ${extra || ''}
           </div>
 
           <div class="line-actions">
-            <span class="hint" style="font-size:12px">נוצר: ${f.createdAt||''}</span>
+            <span class="hint" style="font-size:12px">${labelFor('createdAt')}: ${f.createdAt||''}</span>
             <button class="open-sheet" data-row="${item.rowId}">
               <i data-feather="book-open"></i> לשורה בגליון
             </button>
@@ -467,23 +496,23 @@
     wireList('list-in'); wireList('list-work');
 
     // ===== Kanban =====
-    function initials(name){ const p=name.trim().split(/\s+/); return (p[0]?.[0]||'')+(p[1]?.[0]||''); }
+    function initials(name){ const p=(name||'').trim().split(/\s+/); return (p[0]?.[0]||'')+(p[1]?.[0]||''); }
     function kbCard(item){
       const f=item.fields||{};
-      const fullName=((f.firstName||'')+' '+(f.lastName||'')).trim();
+      const fullName = `${f.firstName||''} ${f.lastName||''}`.trim() || '—';
       return `
-        <div class="card rtl-lines" draggable="true" data-rowid="${item.rowId}">
+        <div class="card" draggable="true" data-rowid="${item.rowId}">
           <div class="mini">
-            <div class="rtl-lines" style="flex:1">
-              ${kvLine('שם', fullName)}
-              ${kvLine('טלפון', f.phone||'')}
+            <div style="flex:1">
+              <div class="name">${line('שם', fullName)}</div>
+              <div class="sub">${line('טלפון', f.phone||'')}</div>
             </div>
             <div class="right">
               <span class="owner-dot" title="${f.owner||'—'}">${initials(f.owner||'')}</span>
               <span class="status-dot" style="--c:${statusColor(f.status)}"></span>
             </div>
           </div>
-          <div class="rtl-lines" style="margin-top:6px">נוצר: ${fmtDate(f.createdAt)}${f.caseId?` • תיק: ${f.caseId}`:''}</div>
+          <div class="sub" style="margin-top:6px">${line('מזהה תיק', f.caseId||'')} ${line('נוצר', f.createdAt?fmtDate(f.createdAt):'')}</div>
         </div>`;
     }
     function renderKanban(){
@@ -513,7 +542,7 @@
           ['in','work','done'].forEach(k=>CACHE[k]=CACHE[k].filter(it=>it.rowId!==rowId));
           const item = {rowId, fields:{...(Object.values(CACHE).flat().find(i=>i.rowId===rowId)?.fields||{}), status}};
           // אם לא מצאנו שדה מלא – נרענן הכל (fallback)
-          if(!item.fields.firstName){ return loadAll(); }
+          if(!item.fields.firstName && !item.fields.lastName){ return loadAll(); }
           CACHE[col].unshift(item);
           renderKanban();
         });

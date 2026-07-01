@@ -45,7 +45,6 @@
     <div class="hero-content">
       <h2>ניהול המשימות של הצוות</h2>
       <p>פתחו, הקצו ועקבו אחרי משימות הצוות במקום אחד.</p>
-      <!-- הוחלף הלינק ללינק של "יוסטון דאשבורד" -->
       <a class="cta-button" href="houston-dashboard.html">ניהול משימות</a>
     </div>
   </header>
@@ -57,6 +56,11 @@
       <a class="card" href="send-message.html">
         <i data-feather="send"></i>
         <h3>הודעות תפוצה</h3>
+      </a>
+
+      <a class="card" href="https://brawnshtein-smart-mailing.web.app" target="_blank" rel="noopener">
+        <i data-feather="mail"></i>
+        <h3>מערכת דיוור</h3>
       </a>
 
       <a class="card" href="payment-links.html">
@@ -79,13 +83,11 @@
         <h3>יומנים קבועים</h3>
       </a>
 
-      <!-- כרטיס: צ׳ט-בוט (עודכן קישור וטקסט) -->
       <a class="card" href="https://houston-69822.web.app" target="_blank" rel="noopener">
         <i data-feather="message-circle"></i>
         <h3>יוסטון - העוזר הדיגיטלי</h3>
       </a>
 
-      <!-- כרטיס: יוסטון דאשבורד (ללא שינוי) -->
       <a class="card" href="houston-dashboard.html" title="יוסטון דאשבורד">
         <i data-feather="layout"></i>
         <h3>יוסטון דאשבורד</h3>
@@ -101,6 +103,7 @@
     if (localStorage.getItem('dark-mode') === '1') {
       document.documentElement.classList.add('dark-mode');
     }
+
     document.getElementById('dark-toggle').addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark-mode');
       isDark ? localStorage.setItem('dark-mode','1') : localStorage.removeItem('dark-mode');

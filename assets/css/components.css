@@ -1,0 +1,412 @@
+/* ============================================================
+   components.css — רכיבים משותפים לכל האתר
+   Mobile-first, RTL (מאפיינים לוגיים בלבד)
+   ============================================================ */
+
+/* ============ Header (מוזרק ע"י layout.js) ============ */
+.site-header {
+  background: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+  box-shadow: var(--shadow-1);
+}
+.site-header__inner {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.site-header__brand:hover { text-decoration: none; color: var(--color-primary-strong); }
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+.site-header__nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.site-header__nav a:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+.site-header__nav a[aria-current="page"] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+.site-header__actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* כפתור אייקון (מצב כהה / שיתוף) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.icon-btn:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+.icon-btn svg { width: 20px; height: 20px; }
+
+/* ============ Footer (מוזרק ע"י layout.js) ============ */
+.site-footer {
+  margin-block-start: var(--space-8);
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.site-footer a { color: inherit; text-decoration: underline; }
+
+/* ============ Hero ============ */
+.hero {
+  background: var(--gradient-hero);
+  color: #fff;
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-lg);
+  margin: var(--space-4);
+  text-align: center;
+}
+.hero__inner { max-width: 640px; margin-inline: auto; }
+.hero h1 { color: #fff; }
+.hero p {
+  margin-block-start: var(--space-2);
+  font-size: var(--text-lg);
+  opacity: 0.92;
+}
+.hero .btn { margin-block-start: var(--space-4); }
+
+@media (min-width: 768px) {
+  .hero { padding: var(--space-7) var(--space-5); margin: var(--space-4) auto; max-width: 1100px; }
+}
+
+/* ============ כותרת עמוד (ללא הירו) ============ */
+.page-header {
+  padding: var(--space-5) var(--space-4) var(--space-3);
+  text-align: center;
+}
+.page-header p { color: var(--color-text-muted); margin-block-start: var(--space-1); }
+
+/* ============ כפתורים ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+              transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn svg { width: 18px; height: 18px; }
+
+.btn--primary {
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-1);
+}
+.btn--primary:hover { background: var(--color-primary); box-shadow: var(--shadow-2); }
+
+.btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-primary-strong);
+  border-color: var(--color-primary-strong);
+}
+.btn--secondary:hover { background: var(--color-primary-soft); }
+
+.btn--accent {
+  background: var(--color-accent-strong);
+  color: #fff;
+  box-shadow: var(--shadow-1);
+}
+.btn--accent:hover { background: var(--color-accent); box-shadow: var(--shadow-2); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+.btn--ghost:hover { background: var(--color-surface-2); color: var(--color-text); }
+
+.btn--block { display: flex; width: 100%; }
+
+/* ============ כרטיסים ============ */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-1);
+}
+
+/* כרטיס-קישור בתוך רשת */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4);
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: var(--space-4);
+}
+a.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  text-align: center;
+  text-decoration: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+a.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+  text-decoration: none;
+}
+a.card svg, a.card i {
+  width: 28px;
+  height: 28px;
+  color: var(--color-primary);
+}
+a.card h2, a.card h3 {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+}
+
+/* ============ אריחים (בוררי כיתה/רמה) ============ */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-4);
+  max-width: 800px;
+  margin-inline: auto;
+  padding: var(--space-4);
+}
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: var(--space-4);
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-medium);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-1);
+  transition: background var(--transition-fast), transform var(--transition-fast),
+              box-shadow var(--transition-fast);
+  position: relative;
+}
+.tile:hover {
+  background: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  text-decoration: none;
+}
+
+/* ============ תגיות ============ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+.badge--soon {
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+.badge--success { background: var(--color-success-soft); border-color: var(--color-success); color: var(--color-success); }
+.badge--error   { background: var(--color-error-soft);   border-color: var(--color-error);   color: var(--color-error); }
+.badge--info    { background: var(--color-info-soft);    border-color: var(--color-info);    color: var(--color-info); }
+
+/* תגית בפינת כרטיס */
+.card .badge--corner,
+.tile .badge--corner {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-end: var(--space-2);
+}
+a.card { position: relative; }
+
+/* ============ התראות ============ */
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid;
+  margin-block: var(--space-3);
+}
+.alert--success { background: var(--color-success-soft); border-color: var(--color-success); color: var(--color-success); }
+.alert--warning { background: var(--color-warning-soft); border-color: var(--color-warning); color: var(--color-warning); }
+.alert--error   { background: var(--color-error-soft);   border-color: var(--color-error);   color: var(--color-error); }
+.alert--info    { background: var(--color-info-soft);    border-color: var(--color-info);    color: var(--color-info); }
+
+/* ============ טפסים ============ */
+.field { display: grid; gap: var(--space-1); margin-block-end: var(--space-4); }
+.field label { font-weight: var(--weight-medium); font-size: var(--text-sm); }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast);
+}
+.field textarea { min-height: 96px; resize: vertical; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+.field .hint { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ============ טבלה ============ */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+.table { width: 100%; border-collapse: collapse; background: var(--color-surface); font-size: var(--text-sm); }
+.table th, .table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: start;
+  border-block-end: 1px solid var(--color-border);
+}
+.table th { background: var(--color-surface-2); font-weight: var(--weight-medium); }
+.table tr:last-child td { border-block-end: none; }
+
+/* ============ מודאל (dialog) ============ */
+.modal {
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+  padding: var(--space-5);
+  max-width: min(480px, calc(100vw - 32px));
+  width: 100%;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.modal::backdrop { background: rgba(15, 23, 42, 0.5); }
+.modal h2 { margin-block-end: var(--space-3); }
+.modal__actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-block-start: var(--space-4);
+}
+
+/* ============ תפריט נפתח נגיש ============ */
+.dropdown { position: relative; }
+.dropdown__menu {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  inset-inline-end: 0;
+  min-width: 180px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  padding: var(--space-1);
+  z-index: 100;
+}
+.dropdown__menu[hidden] { display: none; }
+.dropdown__menu button,
+.dropdown__menu a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-align: start;
+  text-decoration: none;
+}
+.dropdown__menu button:hover,
+.dropdown__menu a:hover { background: var(--color-surface-2); }
+
+/* ============ שלד טעינה + טוסט ============ */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  min-height: 56px;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  background: linear-gradient(-90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: skeleton-shimmer 1.2s infinite;
+}
+@keyframes skeleton-shimmer { 100% { transform: translateX(-100%); } }
+
+.toast {
+  position: fixed;
+  bottom: var(--space-4);
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  background: var(--gray-900);
+  color: #fff;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3);
+  z-index: 9999;
+}

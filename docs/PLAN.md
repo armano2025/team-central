@@ -1,199 +1,188 @@
-# Migration Plan — team-central
+# תוכנית הגירה (Migration Plan) — team-central
 
-Companion to `docs/AUDIT.md`. This proposes **how** to get from the current
-state to the Definition of Done, as a sequence of small, independently
-revertible commits/PRs. **Nothing in this plan has been executed yet** —
-this is for review before Phase 1 starts.
+מסמך נלווה ל-`docs/AUDIT.md`. כאן מוצע **איך** להגיע מהמצב הנוכחי ל-
+Definition of Done, כרצף של commits/PR-ים קטנים וניתנים לביטול בנפרד.
+**דבר מהתוכנית הזו טרם בוצע** — זה מיועד לסקירה לפני תחילת שלב 1.
 
-Given the size of this repo (35 pages, 7 external backends to preserve
-exactly), this is realistically a multi-session effort. The plan is broken
-into checkpoints so we can pause, deploy, and verify after each one rather
-than accumulating risk.
+בהתחשב בגודל המאגר (35 דפים, 7 backend-ים חיצוניים שיש לשמר במדויק), מדובר
+במאמץ שלוקח בפועל כמה מפגשי עבודה. התוכנית מחולקת לנקודות ביקורת (checkpoints)
+כדי שנוכל לעצור, לפרוס (deploy) ולוודא אחרי כל אחת, במקום לצבור סיכון.
 
 ---
 
-## Guiding decisions
+## החלטות מנחות
 
-1. **Redirects, not deletions.** Every URL that exists today keeps working.
-   Where content moves (math leaf pages → data-driven template), the old
-   filename becomes either (a) a static file whose whole body is a
-   `<meta http-equiv="refresh">` + `<link rel="canonical">` fallback, or
-   (b) a Firebase Hosting `redirects` entry (301) if a clean-URL scheme is
-   introduced. Given this is a plain static host with no server-side
-   logic, **Firebase `redirects` (real 301s) will be used wherever the
-   destination is a fixed path**, which is cleaner than serving a
-   client-side-refresh stub. Reserved for Phase 3.
-2. **The two dead-code issues found in the audit get fixed as part of the
-   normal migration, not as a separate cleanup pass**: `physics.html` /
-   `english.html` / `grammar.html` links in `teachers.html` will either get
-   real pages or be removed (needs your call — see Open Questions below).
-   The favicon mismatch gets fixed in Phase 2 when the shared `<head>` is
-   introduced (one canonical set of icon files, referenced consistently).
-3. **`math.html` vs `math-prime.html`**: audit found them content-identical.
-   Plan: keep `math-prime.html` as the real page (it's the one actually
-   linked from `teachers.html`), turn `math.html` into a redirect to it,
-   confirm via `grep` across the repo that nothing else points at
-   `math.html` before doing so.
-4. **Chat pages (`chat.html`, `chat-b.html`) are the highest-risk pages** —
-   they're the only ones with real transactional logic (lead submission,
-   FAQ lookup) and the most visually divergent from the rest of the site.
-   Per the hard constraints, these get the **lightest touch**: shared
-   `<head>`/fonts/favicon only in an early pass, full visual restyle to the
-   design system deferred to last, and every change verified against the
-   live Apps Script backend in a manual click-through before commit.
-5. **No page's outbound Drive/Cardcom/Zoom/Sheets/Apps-Script URLs are
-   ever edited** — those are copied verbatim into the new data file /
-   template, never retyped by hand, to avoid a broken link from a typo.
+1. **רידיירקטים, לא מחיקות.** כל כתובת URL הקיימת היום תמשיך לעבוד. במקום
+   שבו תוכן זז (דפי עלה של מתמטיקה → תבנית מונעת-נתונים), שם הקובץ הישן
+   הופך ל-(א) קובץ סטטי שכל גופו הוא `<meta http-equiv="refresh">` +
+   `<link rel="canonical">` כגיבוי, או (ב) רשומת `redirects` (301) ב-
+   Firebase Hosting אם מונהגת סכימת כתובת נקייה. מכיוון שמדובר באחסון
+   סטטי טהור ללא לוגיקת שרת, **ישמשו `redirects` אמיתיים (301) של
+   Firebase בכל מקום שבו היעד הוא נתיב קבוע** — זה נקי יותר מאשר להגיש
+   stub עם רענון בצד לקוח. שמור לשלב 3.
+2. **שתי בעיות הקוד המת שנמצאו בביקורת מטופלות כחלק מההגירה הרגילה, לא
+   כמעבר ניקוי נפרד**: קישורי `physics.html` / `english.html` /
+   `grammar.html` ב-`teachers.html` יקבלו דפים אמיתיים או יוסרו (צריך
+   החלטה שלך — ר' שאלות פתוחות למטה). חוסר העקביות בפייביקון מטופל בשלב 2
+   כשמונהג `<head>` משותף (סט אייקונים קנוני אחד, מקושר בעקביות בכל מקום).
+3. **`math.html` לעומת `math-prime.html`**: הביקורת מצאה שהם זהים בתוכן.
+   תוכנית: לשמור את `math-prime.html` כדף האמיתי (הוא זה שבפועל מקושר
+   מ-`teachers.html`), להפוך את `math.html` לרידיירקט אליו, לוודא באמצעות
+   `grep` על כל המאגר שדבר נוסף לא מצביע ל-`math.html` לפני הביצוע.
+4. **דפי הצ'אט (`chat.html`, `chat-b.html`) הם הדפים בעלי הסיכון הגבוה
+   ביותר** — הם היחידים עם לוגיקה טרנזקציונית אמיתית (שליחת ליד, חיפוש
+   שאלות נפוצות) והכי שונים ויזואלית משאר האתר. לפי אילוצי היסוד, הם
+   יקבלו את **המגע הקל ביותר**: `<head>`/פונטים/פייביקון משותפים במעבר
+   מוקדם בלבד, עיצוב מחדש מלא למערכת העיצוב נדחה לסוף, וכל שינוי נבדק מול
+   ה-Apps Script החי במעבר ידני לפני commit.
+5. **אף כתובת URL יוצאת (Drive/Cardcom/Zoom/Sheets/Apps-Script) בשום דף לא
+   נערכת** — כל אחת מועתקת כלשונה לקובץ הנתונים/תבנית החדשה, לעולם לא
+   מוקלדת מחדש ידנית, כדי למנוע קישור שבור מטעות הקלדה.
 
 ---
 
-## Checkpoint 1 — Design system foundation (no visible change yet)
+## נקודת ביקורת 1 — יסודות מערכת העיצוב (עדיין ללא שינוי גלוי)
 
 Commits:
-1. `assets/css/tokens.css` — palette (calm blue/teal primary matching the
-   existing `--color-primary:#3498db` / `--color-secondary:#2ecc71` so the
-   rebrand is an evolution, not a jarring flip), Heebo or Rubik type scale,
-   spacing/radius/shadow scale, light+dark values as CSS custom properties
-   (dark via `:root.dark-mode` override, matching the existing toggle
-   mechanism so we don't have to touch the dark-mode JS logic yet).
-2. `assets/css/base.css` — reset + RTL base defaults.
-3. `assets/css/components.css` — buttons, cards, nav, footer, modal, badges,
-   alerts, form controls, page-header. Mobile-first.
+1. `assets/css/tokens.css` — פלטה (כחול/טורקיז רגוע התואם ל-
+   `--color-primary:#3498db` / `--color-secondary:#2ecc71` הקיימים כך
+   שהרימוט הוא אבולוציה ולא קפיצה חדה), סולם טיפוגרפיה Heebo או Rubik,
+   סולם ריווח/עיגול/צל, ערכי בהיר+כהה כמשתני CSS (כהה דרך `:root.dark-mode`
+   override, בהתאמה למנגנון ה-toggle הקיים כדי שלא נצטרך לגעת בלוגיקת ה-JS
+   של המצב הכהה עדיין).
+2. `assets/css/base.css` — reset + ברירות מחדל RTL.
+3. `assets/css/components.css` — כפתורים, כרטיסים, ניווט, footer, מודאל,
+   תגיות, התראות, שדות טופס, כותרת עמוד. Mobile-first.
 4. `assets/css/utilities.css`.
-5. `/styleguide.html` rendering all of the above.
-6. **Nothing links to these files yet** — existing pages are untouched. This
-   checkpoint is purely additive so there is zero risk of regression.
+5. `/styleguide.html` שמציג את כל האמור לעיל.
+6. **דבר עדיין לא מקשר לקבצים האלה** — הדפים הקיימים לא נגעים בהם. נקודת
+   הביקורת הזו היא תוספתית בלבד, כך שאין שום סיכון לרגרסיה.
 
-Verification: open `/styleguide.html` locally, visually confirm every
-component, check contrast ratios.
+אימות: לפתוח את `/styleguide.html` מקומית, לוודא ויזואלית כל רכיב, לבדוק
+יחסי ניגודיות.
 
 ---
 
-## Checkpoint 2 — Shared layout mechanism (no visible change yet)
+## נקודת ביקורת 2 — מנגנון פריסה משותף (layout) (עדיין ללא שינוי גלוי)
 
 Commits:
-1. `assets/js/layout.js` — injects header/nav/footer into
+1. `assets/js/layout.js` — מזריק header/nav/footer לתוך
    `<div data-layout="header" data-audience="student|teacher|admin">` /
-   `data-layout="footer"` placeholders. Reads a `data-audience` attribute so
-   admin pages never render student/teacher nav items and vice versa.
-2. One pilot page only (`zoom-invite.html` — lowest risk, purely static, no
-   backend calls) migrated to prove the pattern: shared `<head>` snippet,
-   `layout.js`, zero inline `<style>`, zero inline `toggleMenu`/dark-mode/
-   share script (all superseded by `layout.js` + `components.css`).
-3. Manual check: `zoom-invite.html` still works identically (both Zoom
-   links, dark mode toggle, share button) at 360px/768px/1280px.
+   `data-layout="footer"`. קורא תכונת `data-audience` כך שדפי ניהול לעולם
+   לא יציגו פריטי ניווט של תלמידים/מורים ולהפך.
+2. דף פיילוט אחד בלבד (`zoom-invite.html` — הכי נמוך סיכון, סטטי טהור,
+   ללא קריאות backend) מועבר כדי להוכיח את הדפוס: קטע `<head>` משותף,
+   `layout.js`, אפס `<style>` מוטמע, אפס סקריפט מוטמע של
+   `toggleMenu`/מצב כהה/שיתוף (הכול מוחלף על ידי `layout.js` +
+   `components.css`).
+3. בדיקה ידנית: `zoom-invite.html` עדיין עובד זהה (שני קישורי הזום, toggle
+   מצב כהה, כפתור שיתוף) ברוחב 360px/768px/1280px.
 
-**Stop and confirm** the pilot page looks right before migrating the other 34.
-
----
-
-## Checkpoint 3 — Misc/static pages (lowest risk)
-
-Migrate, one commit each: `payment-links.html`, `ai-tools.html`,
-`teachers.html`, `404.html` (rewritten on-brand, `dir="rtl"`, real content).
-
-`teachers.html` decision needed from you (see Open Questions): drop the
-physics/english/grammar cards, or stub real pages for them, before or as
-part of this migration.
+**לעצור ולקבל אישור** שדף הפיילוט נראה נכון לפני העברת 34 הדפים האחרים.
 
 ---
 
-## Checkpoint 4 — Math family (biggest structural change)
+## נקודת ביקורת 3 — דפים סטטיים/כלליים (סיכון נמוך ביותר)
 
-1. Build `assets/data/math-exercises.json` — one entry per current leaf page,
-   fields: `id`, `stage`, `grade`, `unit` (nullable), `title`, `heroSubtitle`,
-   `links: [{label, url}]`. Populate by extracting the real URLs out of the
-   30 existing files (scripted extraction + manual spot-check against the
-   audit's grep dump, not retyped).
-2. Build one template, `math.html` (path-based, e.g. `math.html?stage=b&grade=8`
-   or, if we want prettier URLs, `/math/b/8` via a Hosting rewrite to a single
-   template file that reads `location.pathname`). **Recommendation: keep
-   query-string routing** (`math.html?stage=...&grade=...&unit=...`) rather
-   than a new rewrite scheme — it avoids adding rewrite complexity to
-   `firebase.json` and avoids the interaction with the existing catch-all
-   noted in the audit. Open to the path-based alternative if you prefer
-   prettier URLs; flagging the tradeoff rather than deciding unilaterally.
-3. Every existing math filename (`math-1.html` … `math-12-5p.html`,
-   `math-a/b/c.html`, `math-prime.html`) becomes a **redirect** — via
-   `firebase.json` `redirects` (301) to the new templated URL — so old
-   bookmarks keep working, permanently, with no client JS needed.
-4. Delete the 30 old HTML bodies only after redirects are confirmed working
-   in a local `firebase serve` pass (they become pure redirect targets, not
-   files with content, once the Hosting `redirects` array handles them —
-   Hosting `redirects` don't require the source file to exist).
+להעביר, commit אחד לכל דף: `payment-links.html`, `ai-tools.html`,
+`teachers.html`, `404.html` (נכתב מחדש במיתוג האתר, `dir="rtl"`, תוכן
+אמיתי).
 
-This is the highest-value, lowest-risk-once-tested change in the whole
-project (kills ~30 duplicated files down to 1 template + 1 data file).
-
-**Stop and confirm** the JSON extraction is complete and accurate (spot-check
-a sample of Drive links against the live site) before deleting any old file.
+צריך החלטה שלך לגבי `teachers.html` (ר' שאלות פתוחות): להסיר את הכרטיסים
+פיזיקה/אנגלית/דקדוק, או ליצור דפים אמיתיים עבורם, לפני או כחלק ממעבר זה.
 
 ---
 
-## Checkpoint 5 — Teacher/admin ops pages
+## נקודת ביקורת 4 — משפחת המתמטיקה (השינוי המבני הגדול ביותר)
+
+1. לבנות `assets/data/math-exercises.json` — רשומה אחת לכל דף עלה נוכחי,
+   שדות: `id`, `stage`, `grade`, `unit` (אופציונלי), `title`,
+   `heroSubtitle`, `links: [{label, url}]`. אכלוס על ידי חילוץ כתובות ה-URL
+   האמיתיות מתוך 30 הקבצים הקיימים (חילוץ באמצעות סקריפט + בדיקה מדגמית
+   ידנית מול הפלט של grep בביקורת, לא הקלדה מחדש).
+2. לבנות תבנית אחת, `math.html` (מבוססת נתיב query, למשל
+   `math.html?stage=b&grade=8`, או אם רוצים כתובות יפות יותר, `/math/b/8`
+   דרך rewrite של Hosting לקובץ תבנית יחיד שקורא את `location.pathname`).
+   **המלצה: לשמור על ניתוב מבוסס query-string** (`math.html?stage=...
+   &grade=...&unit=...`) במקום סכימת rewrite חדשה — זה נמנע מהוספת מורכבות
+   rewrite ל-`firebase.json` ונמנע מהאינטראקציה עם ה-rewrite הגורף הקיים
+   שצוין בביקורת. פתוח לחלופה מבוססת-נתיב אם אתה מעדיף כתובות יפות יותר;
+   מסמן את הפשרה במקום להחליט חד-צדדית.
+3. כל שם קובץ מתמטיקה קיים (`math-1.html` … `math-12-5p.html`,
+   `math-a/b/c.html`, `math-prime.html`) הופך ל-**רידיירקט** — דרך
+   `redirects` (301) ב-`firebase.json` — לכתובת ה-URL החדשה המתובנתת, כך
+   שסימניות ישנות ימשיכו לעבוד, לצמיתות, ללא צורך ב-JS בצד לקוח.
+4. מחיקת 30 גופי ה-HTML הישנים רק לאחר שמאומת שהרידיירקטים עובדים במעבר
+   `firebase serve` מקומי (הם הופכים ליעדי רידיירקט טהורים, לא לקבצים עם
+   תוכן, ברגע שמערך ה-`redirects` של Hosting מטפל בהם — רידיירקטים של
+   Hosting לא דורשים שקובץ המקור יתקיים).
+
+זה השינוי בעל הערך הגבוה ביותר והסיכון הנמוך ביותר (לאחר בדיקה) בכל
+הפרויקט (מוריד ~30 קבצים כפולים לתבנית אחת + קובץ נתונים אחד).
+
+**לעצור ולקבל אישור** שחילוץ ה-JSON מלא ומדויק (בדיקה מדגמית של קישורי
+Drive מול האתר החי) לפני מחיקת כל קובץ ישן.
+
+---
+
+## נקודת ביקורת 5 — דפי הוראה/ניהול תפעוליים
 
 `houston-dashboard.html`, `flow.html`, `finished.html`, `tasks/tasks.html`,
-`tasks/owner.html`, `logs.html`, `send-message.html`. These already share the
-`.top-buttons` component from `styles.css`, so migration is mostly: strip
-inline `<style>` blocks into the shared component classes (kanban/queue/badge
-styling get promoted into `components.css` as reusable classes since they're
-generically useful), adopt `layout.js` for header/footer, verify every Apps
-Script call still fires with an unchanged request shape (checked against the
-business-logic map in the audit).
+`tasks/owner.html`, `logs.html`, `send-message.html`. אלה כבר משתפים את
+הרכיב `.top-buttons` מ-`styles.css`, כך שההעברה היא בעיקר: הוצאת בלוקי
+`<style>` מוטמעים למחלקות רכיב משותפות (עיצוב קנבן/תור/תגית מקודם לרכיבים
+כלליים ב-`components.css` מכיוון שהם שימושיים גם באופן כללי), אימוץ
+`layout.js` ל-header/footer, ווידוא שכל קריאת Apps Script עדיין נורית עם
+צורת בקשה בלתי משתנה (נבדק מול מפת הלוגיקה העסקית בביקורת).
 
-**Highest care point:** `flow.html`'s drag-and-drop and `owner.js`'s dialog —
-these have real state logic intertwined with rendering; migrate structure/CSS
-only, do not touch the JS logic itself except to remove the now-redundant
-dark-mode/toggle boilerplate.
-
----
-
-## Checkpoint 6 — Chat pages (last, most cautious)
-
-`chat.html`, `chat-b.html`: adopt shared fonts/favicon/head only first commit;
-visual restyle to match design system as a separate, later commit once
-everything else is stable, with an explicit before/after manual
-click-through of both conversation flows (FAQ lookup end-to-end, and lead
-booking submission end-to-end against the real Apps Script backends) logged
-in the commit message.
+**נקודת הזהירות הגבוהה ביותר:** הגרירה-ושחרור של `flow.html` והחלונית של
+`owner.js` — אלה מכילות לוגיקת מצב אמיתית שזורה עם הרינדור; להעביר מבנה/CSS
+בלבד, לא לגעת בלוגיקת ה-JS עצמה מלבד הסרת ה-boilerplate המיותר כעת של
+toggle/מצב כהה.
 
 ---
 
-## Checkpoint 7 — Quality pass
+## נקודת ביקורת 6 — דפי צ'אט (אחרון, הכי זהיר)
 
-1. `firebase serve` walk-through of every page/link per the audit's link
-   graph.
-2. Lighthouse on: `index.html`, one math leaf (post-template), `flow.html`.
-   Target ≥90 Accessibility/Best Practices.
-3. Remove `IMG_6982.png`, `IMG_9789.jpeg` (confirmed unreferenced) and the
-   duplicate `icons/` vs root favicon set (keep one canonical set,
-   reference it everywhere via the shared `<head>`).
-4. `README.md`: project layout, "add a new page" recipe, "add a new math
-   exercise set" recipe (edit the JSON, no new HTML file), deploy steps.
+`chat.html`, `chat-b.html`: אימוץ פונטים/פייביקון/head משותפים בלבד
+ב-commit הראשון; עיצוב מחדש מלא למערכת העיצוב כ-commit נפרד ומאוחר יותר
+לאחר שהכול יציב, עם מעבר ידני מפורש לפני/אחרי של שתי זרימות השיחה (חיפוש
+שאלות נפוצות מקצה לקצה, ושליחת ליד לשיבוץ שיעור מקצה לקצה מול ה-Apps
+Script האמיתי) מתועד בהודעת ה-commit.
 
 ---
 
-## Open questions (need your answer before I start Checkpoint 1)
+## נקודת ביקורת 7 — מעבר איכות
 
-1. **`teachers.html` dead links** — `physics.html`/`english.html`/
-   `grammar.html` don't exist. Remove those three cards, or do you want
-   placeholder "coming soon" pages for them?
-2. **Redirect mechanism for the math family** — Firebase Hosting `redirects`
-   (real 301, needs a `firebase.json` change, which is otherwise a
-   constraint) vs. keeping each old filename as a tiny static HTML stub with
-   `<meta http-equiv="refresh">`. The former is cleaner and is explicitly
-   permitted by the hard constraints ("except to add redirects"). Confirm
-   you're OK with editing `firebase.json` for this.
-3. **Query-string vs. path-based routing** for the new math template (see
-   Checkpoint 4.2) — I'm recommending query-string to avoid extra rewrite
-   rules; flag if you'd rather have pretty paths.
-4. **Design direction** — audit proposes evolving the existing blue/green
-   palette rather than a hard rebrand, to minimize visual risk. Confirm
-   that's the right call vs. a more deliberate rebrand.
-5. **Scope/pacing** — do you want me to proceed checkpoint-by-checkpoint with
-   a stop-and-review after each (as written above), or push through
-   multiple checkpoints per session and only flag true risk points (chat/
-   payment logic)?
+1. סיור ב-`firebase serve` על כל דף/קישור לפי גרף הקישורים מהביקורת.
+2. Lighthouse על: `index.html`, דף מתמטיקה עלה אחד (אחרי התבנית),
+   `flow.html`. יעד ≥90 בנגישות ובפרקטיקות מומלצות.
+3. הסרת `IMG_6982.png`, `IMG_9789.jpeg` (מאומת שאינם מקושרים) וסט
+   הפייביקון הכפול `icons/` לעומת שורש (לשמור סט קנוני אחד, לקשר אליו בכל
+   מקום דרך ה-`<head>` המשותף).
+4. `README.md`: מבנה הפרויקט, מתכון "הוספת דף חדש", מתכון "הוספת סט
+   תרגילי מתמטיקה חדש" (עריכת ה-JSON, ללא קובץ HTML חדש), שלבי פריסה.
 
-I'll wait for your answers (or "proceed as proposed") before touching any
-code.
+---
+
+## שאלות פתוחות (צריך את תשובתך לפני שאתחיל בנקודת ביקורת 1)
+
+1. **הקישורים המתים ב-`teachers.html`** — `physics.html`/`english.html`/
+   `grammar.html` לא קיימים. להסיר את שלושת הכרטיסים הללו, או שאתה רוצה
+   דפי "בקרוב" זמניים עבורם?
+2. **מנגנון הרידיירקט למשפחת המתמטיקה** — `redirects` אמיתיים (301) של
+   Firebase Hosting (דורש שינוי ב-`firebase.json`, שהוא אחרת אילוץ) לעומת
+   שמירת כל שם קובץ ישן כ-stub סטטי קטן עם `<meta http-equiv="refresh">`.
+   האפשרות הראשונה נקייה יותר ומותרת במפורש על ידי האילוצים
+   ("חוץ מהוספת רידיירקטים"). אשר שאתה מסכים לעריכת `firebase.json` לצורך
+   זה.
+3. **ניתוב מבוסס query-string לעומת מבוסס נתיב** לתבנית המתמטיקה החדשה
+   (ר' נקודת ביקורת 4.2) — אני ממליץ על query-string כדי להימנע מכללי
+   rewrite נוספים; סמן אם אתה מעדיף כתובות יפות יותר.
+4. **כיוון עיצובי** — הביקורת מציעה לפתח את הפלטה הכחולה/ירוקה הקיימת
+   במקום רימוט חד. אשר שזו ההחלטה הנכונה לעומת רימוט מכוון יותר.
+5. **קצב/היקף** — אתה רוצה שאתקדם נקודת-ביקורת-אחר-נקודת-ביקורת עם עצירה
+   לסקירה אחרי כל אחת (כפי שכתוב למעלה), או להתקדם על פני כמה נקודות
+   ביקורת במפגש אחד ולסמן רק נקודות סיכון אמיתיות (צ'אט/תשלומים)?
+
+אני אמתין לתשובותיך (או ל"המשך כמוצע") לפני שאני נוגע בקוד כלשהו.

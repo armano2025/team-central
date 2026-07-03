@@ -1,228 +1,224 @@
-# Audit — team-central
+# ביקורת קוד (Audit) — team-central
 
-Date: 2026-07-03
-Scope: full repo, as of branch `claude/project-code-review-m2npkc` (HEAD `5399ad0`).
+תאריך: 2026-07-03
+היקף: כל המאגר, נכון לענף `claude/project-code-review-m2npkc` (HEAD `5399ad0`).
 
-This is a static site (no `package.json`, no build step) deployed to **Firebase
-Hosting** (`brawnshtein-team`, see `.firebaserc`). Every page is a standalone
-`.html` file with inline `<style>` and inline `<script>`. There is **no
-Firebase SDK usage** anywhere (no Firestore/Auth/Functions client code) —
-Firebase is used purely as a static file host. All dynamic behavior talks to
-external **Google Apps Script** web apps and one **Make.com** webhook.
+מדובר באתר סטטי (ללא `package.json`, ללא שלב build) המתארח ב-**Firebase
+Hosting** (`brawnshtein-team`, ר' `.firebaserc`). כל דף הוא קובץ `.html`
+עצמאי עם `<style>` ו-`<script>` מוטמעים בתוכו. **אין שימוש ב-Firebase SDK**
+בשום מקום (אין קוד לקוח ל-Firestore/Auth/Functions) — Firebase משמש אך ורק
+כאחסון קבצים סטטי. כל ההתנהגות הדינמית פונה ל-**Google Apps Script** חיצוני
+ול-webhook אחד של **Make.com**.
 
 ---
 
-## 1. Full page inventory
+## 1. מלאי דפים מלא
 
-| Page | Purpose | Family |
+| דף | מטרה | משפחה |
 |---|---|---|
-| `index.html` | Public home — links to lesson calendar, invoicing, hours form, AI tools, Zoom invite | Home |
-| `admin.html` | Admin hub — links to messaging, mailing system, payments, forms, sheets, Houston | Admin |
-| `teachers.html` | Teacher tool picker (subject → tool) | Teacher |
-| `ai-tools.html` | List of external AI tool links (ChatGPT, Claude, etc.) | Teacher/Misc |
-| `zoom-invite.html` | Two static Zoom join links (Chen / team) | Misc/static |
-| `payment-links.html` | 5 static Cardcom payment links | Payment |
-| `send-message.html` | Bulk WhatsApp-style messaging tool (Make.com webhook + Apps Script list) | Admin |
-| `logs.html` | Log viewer for `send-message.html` sends | Admin |
-| `chat.html` | FAQ chatbot (categories → questions → answer), Apps Script backend | Chat |
-| `chat-b.html` | "Houston" on-demand lesson booking chatbot, dark glass UI, different Apps Script backend | Chat |
-| `houston-dashboard.html` | Dashboard of all "flows" (lead queues) + top work-queue widget | Admin |
-| `flow.html` | Generic list/kanban view for one flow (`?flowKey=`), drag-and-drop status change | Admin |
-| `finished.html` | Read-only "completed" list for one flow (`?flowKey=`), CSV export | Admin |
-| `tasks/tasks.html` + `tasks/tasks.js` + `tasks/tasks.css` | Task board home — per-owner bubbles, stats | Admin |
-| `tasks/owner.html` + `tasks/owner.js` | Task list filtered by owner/status, edit dialog | Admin |
-| `math.html` | Stage picker: יסודי / חטיבת ביניים / חטיבה עליונה | Math |
-| `math-prime.html` | Alternate stage picker (same content as `math.html`, reached from `teachers.html`) | Math |
-| `math-a.html` | Grade picker for יסודי (links math-1..6) | Math |
-| `math-b.html` | Grade picker for חטיבת ביניים (links math-7..9) | Math |
-| `math-c.html` | Grade picker for חטיבה עליונה (links math-10..12) | Math |
-| `math-1.html` … `math-6.html` | Leaf page, one Drive folder link each | Math |
-| `math-7.html`, `math-8.html`, `math-9.html` | Leaf page, Drive file(s) + folder link, extra doc links | Math |
-| `math-10.html`, `math-11.html` | Unit picker (3/4/5 יחידות) | Math |
-| `math-12.html` | Unit picker (3/4/5 יחידות), but `href="math-c.html"` for back-nav while `math-10`/`math-11` don't include an explicit back link to `math-c.html` (inconsistent) | Math |
-| `math-10-3p/4p/5p.html`, `math-11-3p/4p/5p.html`, `math-12-3p/4p/5p.html` | Leaf page, one Drive folder link each | Math |
-| `404.html` | Firebase default 404 (LTR, not on-brand, no `dir="rtl"`) | Misc |
-| `styles.css` | Shared design tokens + components, used (with variance) by most pages | Shared |
-| `icons/*`, root `favicon*`, `web-app-manifest-*`, `apple-touch-icon.png`, `site.webmanifest` | Icon assets, duplicated in two places | Shared |
-| `IMG_6982.png`, `IMG_9789.jpeg` | **Unreferenced** — not linked from any HTML | Dead asset |
-| `firebase.json` / `.firebaserc` | Hosting config | Config |
+| `index.html` | דף בית ציבורי — קישורים ליומן שיעורים, הפקת חשבונית, טופס שעות, כלי AI, זימון זום | בית |
+| `admin.html` | מרכז ניהול — קישורים להודעות, מערכת דיוור, תשלומים, טפסים, גליונות, יוסטון | ניהול |
+| `teachers.html` | בורר כלים לצוות הוראה (מקצוע → כלי) | הוראה |
+| `ai-tools.html` | רשימת קישורים לכלי AI חיצוניים (ChatGPT, Claude וכו') | הוראה/כללי |
+| `zoom-invite.html` | שני קישורי זום סטטיים (חן / צוות) | כללי/סטטי |
+| `payment-links.html` | 5 קישורי תשלום סטטיים ל-Cardcom | תשלומים |
+| `send-message.html` | כלי שליחת הודעות בכמות (webhook של Make.com + Apps Script לרשימה) | ניהול |
+| `logs.html` | צפייה בלוג השליחות של `send-message.html` | ניהול |
+| `chat.html` | צ'אטבוט שאלות נפוצות (קטגוריות → שאלות → תשובה), backend ב-Apps Script | צ'אט |
+| `chat-b.html` | צ'אטבוט "יוסטון" לשיבוץ שיעור על בסיס מקום פנוי, עיצוב כהה/זכוכית, Apps Script אחר | צ'אט |
+| `houston-dashboard.html` | דאשבורד לכל ה"flows" (תורי פניות) + ווידג'ט תור עבודה עליון | ניהול |
+| `flow.html` | תצוגת רשימה/קנבן גנרית עבור flow יחיד (`?flowKey=`), גרירה ושחרור לשינוי סטטוס | ניהול |
+| `finished.html` | רשימת "הסתיימו" לקריאה בלבד עבור flow יחיד (`?flowKey=`), ייצוא CSV | ניהול |
+| `tasks/tasks.html` + `tasks/tasks.js` + `tasks/tasks.css` | לוח משימות ראשי — בועות לפי מטפל, סטטיסטיקות | ניהול |
+| `tasks/owner.html` + `tasks/owner.js` | רשימת משימות מסוננת לפי מטפל/סטטוס, חלונית עריכה | ניהול |
+| `math.html` | בורר שלב: יסודי / חטיבת ביניים / חטיבה עליונה | מתמטיקה |
+| `math-prime.html` | בורר שלב חלופי (תוכן זהה ל-`math.html`, מגיעים אליו מ-`teachers.html`) | מתמטיקה |
+| `math-a.html` | בורר כיתה ליסודי (מקשר ל-math-1 עד 6) | מתמטיקה |
+| `math-b.html` | בורר כיתה לחטיבת ביניים (מקשר ל-math-7 עד 9) | מתמטיקה |
+| `math-c.html` | בורר כיתה לחטיבה עליונה (מקשר ל-math-10 עד 12) | מתמטיקה |
+| `math-1.html` … `math-6.html` | דף עלה, קישור לתיקיית Drive אחת לכל דף | מתמטיקה |
+| `math-7.html`, `math-8.html`, `math-9.html` | דף עלה, קובצי Drive + קישור תיקייה, קישורי מסמכים נוספים | מתמטיקה |
+| `math-10.html`, `math-11.html` | בורר יחידה (3/4/5 יחידות) | מתמטיקה |
+| `math-12.html` | בורר יחידה (3/4/5 יחידות), אך `href="math-c.html"` לניווט חזרה בעוד ש-`math-10`/`math-11` אינם כוללים קישור חזרה מפורש ל-`math-c.html` (חוסר עקביות) | מתמטיקה |
+| `math-10-3p/4p/5p.html`, `math-11-3p/4p/5p.html`, `math-12-3p/4p/5p.html` | דף עלה, קישור לתיקיית Drive אחת לכל דף | מתמטיקה |
+| `404.html` | דף 404 ברירת המחדל של Firebase (LTR, לא במיתוג האתר, בלי `dir="rtl"`) | כללי |
+| `styles.css` | משתני עיצוב (tokens) + רכיבים משותפים, בשימוש (עם שונות) ברוב הדפים | משותף |
+| `icons/*`, `favicon*` בשורש, `web-app-manifest-*`, `apple-touch-icon.png`, `site.webmanifest` | נכסי אייקונים, כפולים בשני מקומות | משותף |
+| `IMG_6982.png`, `IMG_9789.jpeg` | **לא מקושרים** — אינם מוזכרים באף קובץ HTML | נכס מת |
+| `firebase.json` / `.firebaserc` | הגדרות Hosting | תצורה |
 
-**33 top-level HTML pages + 2 under `tasks/` = 35 pages total.**
+**35 דפי HTML בסך הכול** (33 ברמת השורש + 2 תחת `tasks/`).
 
 ---
 
-## 2. Families and duplication analysis
+## 2. ניתוח משפחות וכפילויות
 
-### 2a. "Hamburger" pages (home-style: `top-right-controls` + `dropdown-menu`)
+### 2א. דפי "המבורגר" (בסגנון דף הבית: `top-right-controls` + `dropdown-menu`)
 `index.html`, `admin.html`, `teachers.html`, `ai-tools.html`, `zoom-invite.html`,
-`payment-links.html`, `send-message.html`, and **all 30 math pages**.
+`payment-links.html`, `send-message.html`, וכן **כל 30 דפי המתמטיקה**.
 
-Every one of these repeats, near-verbatim, inline in `<style>`:
+בכל אחד מהדפים האלה חוזר, כמעט מילה במילה, בתוך `<style>` המוטמע:
 - `.menu-toggle`, `.dropdown-menu`, `.dropdown-menu button`, `.top-right-controls`, `.icon-small`
-- (math pages additionally repeat a full `.hero`, `.content`, `.grade-grid`/`.grade-card` block — identical CSS in `math.html`, `math-prime.html`, `math-10.html`, `math-11.html`, `math-a/b/c.html`, differing only in copy)
+- (דפי המתמטיקה חוזרים גם על בלוק `.hero`, `.content`, `.grade-grid`/`.grade-card` שלם — CSS זהה ב-`math.html`, `math-prime.html`, `math-10.html`, `math-11.html`, `math-a/b/c.html`, שונה רק בטקסט)
 
-And inline in `<script>`, byte-for-byte the same logic in ~37 files:
+וכן בתוך `<script>`, אותה לוגיקה בדיוק ב-~37 קבצים:
 ```js
 function toggleMenu(){...}
-dark-toggle click handler (localStorage 'dark-mode')
-share-button click handler (navigator.share)
+handler ללחיצה על dark-toggle (localStorage 'dark-mode')
+handler ללחיצה על share-button (navigator.share)
 ```
-This is the single biggest duplication in the codebase — the same ~40 lines of
-JS and ~35 lines of CSS copy-pasted into 37 files with only cosmetic text
-changes.
+זו הכפילות הגדולה ביותר בקוד — אותם ~40 שורות JS ו-~35 שורות CSS מועתקות
+ל-37 קבצים עם שינוי טקסט קוסמטי בלבד.
 
-### 2b. "Ops dashboard" pages (`top-buttons` horizontal bar)
+### 2ב. דפי "דאשבורד תפעולי" (סרגל אופקי `top-buttons`)
 `tasks/tasks.html`, `tasks/owner.html`, `flow.html`, `houston-dashboard.html`,
 `finished.html`, `logs.html`.
 
-These use the `.top-buttons` class already defined in shared `styles.css`
-(good — less duplication here), but each still carries its own large inline
-`<style>` block for page-specific layout (kanban columns, queue list, skeleton
-loaders, hero chips) and its own inline dark-mode toggle script, copy-pasted
-between `flow.html`, `houston-dashboard.html`, and `finished.html` almost
-identically.
+דפים אלה משתמשים במחלקה `.top-buttons` המוגדרת כבר ב-`styles.css` המשותף
+(טוב — פחות כפילות כאן), אך כל אחד עדיין נושא בלוק `<style>` מוטמע גדול
+משלו לפריסה ייעודית לדף (עמודות קנבן, רשימת תור, שלד טעינה, שבבי הירו),
+וסקריפט toggle מצב כהה משלו, מועתק כמעט זהה בין `flow.html`,
+`houston-dashboard.html` ו-`finished.html`.
 
-### 2c. Chat pages — bespoke, no shared chrome
-`chat.html` and `chat-b.html` each define their own complete design system in
-`<style>` (different color variables, different card/bubble styles) and share
-**zero** CSS with the rest of the site. `chat-b.html` has no dark-mode toggle,
-no home/admin link in the UI chrome (only an in-app "לתפריט ראשי" button that
-resets internal JS state, not real navigation), and uses a dark "glass" theme
-that doesn't match anywhere else on the site.
+### 2ג. דפי צ'אט — עיצוב עצמאי, ללא ממשק משותף
+`chat.html` ו-`chat-b.html` מגדירים כל אחד מערכת עיצוב שלמה משלו ב-`<style>`
+(משתני צבע שונים, עיצוב כרטיס/בועה שונה) ו**אינם משתפים** שום CSS עם שאר
+האתר. ל-`chat-b.html` אין toggle למצב כהה, אין קישור לדף הבית/ניהול בממשק
+(רק כפתור "לתפריט ראשי" פנימי שמאפס state ב-JS, ולא ניווט אמיתי), והוא
+משתמש בעיצוב כהה "זכוכית" שלא תואם לשום מקום אחר באתר.
 
-### 2d. Math family (biggest content duplication)
-30 files encode a 4-level tree (stage → grade → unit → Drive link) as
-hand-written HTML per leaf, each with the full hamburger CSS/JS repeated.
-Content that actually varies between leaf pages is just: title text, hero
-copy, and 1–3 outbound URLs (Drive folder/file links, occasionally a Doc
-link). This is a clean candidate for a single data file + one template
-(Phase 3 of the plan).
+### 2ד. משפחת המתמטיקה (הכפילות התוכנית הגדולה ביותר)
+30 קבצים מקודדים עץ בן 4 רמות (שלב → כיתה → יחידה → קישור Drive) כ-HTML
+כתוב ידנית לכל עלה, כל אחד עם כל ה-CSS/JS של ההמבורגר חוזר בו. מה שבאמת
+משתנה בין דפי העלה הוא רק: כותרת, טקסט הירו, ו-1–3 כתובות URL יוצאות
+(קישורי תיקיית/קובץ Drive, לעיתים קישור למסמך). זהו מועמד נקי לקובץ נתונים
+יחיד + תבנית אחת (שלב 3 בתוכנית).
 
-### 2e. Inline styles / scripts census
+### 2ה. מפקד סגנונות/סקריפטים מוטמעים
 
-| Pattern | Count |
+| דפוס | כמות |
 |---|---|
-| Files with a `<style>` block in `<head>` | 34 of 35 |
-| Files with inline `style="..."` attributes | `houston-dashboard.html`, `flow.html`, `chat-b.html`, several others (spot-checked; full grep in Phase 1 prep) |
-| Files defining their own `toggleMenu()` | 30 |
-| Files defining their own dark-mode toggle logic | ~33 |
-| Files defining their own `navigator.share` handler | ~30 |
-| Distinct font-loading `<link>` to Google Fonts (Rubik) | every page loads its own `<link>` tag rather than one shared preconnect |
+| קבצים עם בלוק `<style>` ב-`<head>` | 34 מתוך 35 |
+| קבצים עם תכונת `style="..."` מוטמעת | `houston-dashboard.html`, `flow.html`, `chat-b.html` ועוד כמה (נבדק מדגמית; grep מלא יבוצע לפני שלב 1) |
+| קבצים המגדירים `toggleMenu()` משלהם | 30 |
+| קבצים המגדירים לוגיקת toggle מצב כהה משלהם | ~33 |
+| קבצים המגדירים handler ל-`navigator.share` משלהם | ~30 |
+| תגי `<link>` נפרדים לטעינת Google Fonts (Rubik) | כל דף טוען את תג ה-`<link>` שלו במקום preconnect משותף אחד |
 
-### 2f. Icons/favicons — duplicated and inconsistently referenced
-- Root has `favicon.ico`, `favicon-96x96.png`, `favicon.svg`, `apple-touch-icon.png`, `web-app-manifest-192x192.png`, `web-app-manifest-512x512.png`, `site.webmanifest`.
-- `icons/` has the **same six filenames again**, and `icons/favicon.ico` is a **different file** (different MD5) from root `favicon.ico` — a real inconsistency, not just a duplicate.
-- Only 3 of 35 pages (`index.html`, `admin.html`, `send-message.html`) reference `icons/site.webmanifest` in `<head>`. The other 32 pages have no favicon/manifest link at all and rely on the browser's implicit `/favicon.ico` request — which resolves to the root file, not the `icons/` one.
+### 2ו. אייקונים/פייביקונים — כפולים ומקושרים בחוסר עקביות
+- בשורש יש `favicon.ico`, `favicon-96x96.png`, `favicon.svg`, `apple-touch-icon.png`, `web-app-manifest-192x192.png`, `web-app-manifest-512x512.png`, `site.webmanifest`.
+- בתיקיית `icons/` יש **אותם שישה שמות קבצים שוב**, ו-`icons/favicon.ico` הוא **קובץ שונה** (MD5 שונה) מ-`favicon.ico` שבשורש — חוסר עקביות אמיתי, לא רק כפילות.
+- רק 3 מתוך 35 דפים (`index.html`, `admin.html`, `send-message.html`) מקשרים ל-`icons/site.webmanifest` ב-`<head>`. ל-32 הדפים האחרים אין קישור פייביקון/manifest כלל, והם נסמכים על בקשת `/favicon.ico` המרומזת של הדפדפן — שמפנה לקובץ שבשורש, לא לזה שב-`icons/`.
 
-### 2g. Dead / broken links found
-- `teachers.html` links to `physics.html`, `english.html`, `grammar.html` — **none of these files exist**. Because `firebase.json` has a catch-all rewrite (`"source": "**" → "/index.html"`), these dead links currently silently redirect to the home page instead of showing a 404. This masks the bug from users but is still broken functionality.
-- `IMG_6982.png` and `IMG_9789.jpeg` are present at repo root and not referenced anywhere.
-- `404.html` is the untouched Firebase CLI default: English only, no `dir="rtl"`, doesn't match site branding. It's also **effectively unreachable** for any HTML path today because of the same catch-all rewrite — only genuinely missing static assets (e.g. an image) would ever hit it.
+### 2ז. קישורים מתים/שבורים שנמצאו
+- `teachers.html` מקשר ל-`physics.html`, `english.html`, `grammar.html` — **אף אחד מהקבצים הללו לא קיים**. מכיוון של-`firebase.json` יש rewrite גורף (`"source": "**" → "/index.html"`), הקישורים המתים האלה כרגע מפנים בשקט לדף הבית במקום להציג 404 — זה מסתיר את התקלה מהמשתמשים, אך עדיין מדובר בפונקציונליות שבורה.
+- `IMG_6982.png` ו-`IMG_9789.jpeg` נמצאים בשורש המאגר ואינם מקושרים משום מקום.
+- `404.html` הוא ברירת המחדל של Firebase CLI ללא שינוי: אנגלית בלבד, ללא `dir="rtl"`, לא תואם למיתוג האתר. הוא גם **כמעט בלתי נגיש** כרגע לכל נתיב HTML בגלל אותו rewrite גורף — רק נכס סטטי שבאמת חסר (למשל תמונה) עשוי להגיע אליו בכלל.
 
-### 2h. Firebase Hosting config note
+### 2ח. הערה על תצורת Firebase Hosting
 ```json
 "rewrites": [
   { "source": "/ai-tools.html", "destination": "/ai-tools.html" },
   { "source": "**", "destination": "/index.html" }
 ]
 ```
-The first rewrite is a no-op (source === destination). The second is a
-catch-all SPA-style fallback that does **not** interfere with existing static
-files (Firebase serves a matching static file before applying rewrites), so
-today's URLs are unaffected. But it means: (a) `404.html` never actually
-renders for a bad `.html` path, and (b) any new clean-URL scheme (e.g.
-`/math/10/3`) introduced in Phase 3 would also fall through to `index.html`
-unless we add an explicit rewrite for it. This needs to be handled
-deliberately in Phase 3, not left as-is.
+ה-rewrite הראשון הוא no-op (מקור === יעד). השני הוא fallback גורף בסגנון
+SPA שלא פוגע בקבצים סטטיים קיימים (Firebase מגיש קובץ סטטי תואם לפני
+הפעלת rewrites), כך שכתובות ה-URL הקיימות אינן מושפעות היום. אבל המשמעות
+היא: (א) `404.html` לעולם לא מוצג בפועל עבור נתיב `.html` שגוי, ו-(ב) כל
+סכימת "כתובת נקייה" חדשה (למשל `/math/10/3`) שתונהג בשלב 3 תיפול גם היא
+ל-`index.html` אלא אם נוסיף rewrite מפורש עבורה. יש לטפל בכך במפורש בשלב
+3, לא להשאיר כמות שהוא.
 
 ---
 
-## 3. Business-logic map (external backends — must not break)
+## 3. מיפוי לוגיקה עסקית (backend חיצוני — אסור לשבור)
 
-| Page(s) | Backend | Notes |
+| דף/ים | Backend | הערות |
 |---|---|---|
-| `tasks/tasks.js`, `tasks/owner.js` | Apps Script `AKfycbybBJ...` | Task board CRUD (GET tasks, POST status/owner/notes) |
-| `flow.html`, `houston-dashboard.html`, `finished.html` | Apps Script `AKfycbxagW...` | Flow/lead queue CRUD, shared across all three pages — **same endpoint, must stay in sync if touched** |
-| `chat.html` | Apps Script `AKfycbwaRm...` | FAQ categories/questions/answers |
-| `chat-b.html` | Apps Script `AKfycbwnNK...` | Lead submission (on-demand lesson booking) |
-| `send-message.html` (load recipients) | Apps Script (`brawnshtein.co.il` domain-bound) `AKfycbx6Uz...` | Loads filtered recipient list |
-| `send-message.html` (reset) | Apps Script `AKfycbzVn9...` | Resets recipient sheet |
-| `send-message.html` (send) | Make.com webhook `hook.eu2.make.com/2b96fig78b9txx26dlj5a0rhlrj2pvho` | Fires bulk message |
-| `logs.html` | Apps Script `AKfycbw9Wv...` | Send log read |
+| `tasks/tasks.js`, `tasks/owner.js` | Apps Script `AKfycbybBJ...` | CRUD ללוח משימות (GET משימות, POST סטטוס/מטפל/הערות) |
+| `flow.html`, `houston-dashboard.html`, `finished.html` | Apps Script `AKfycbxagW...` | CRUD לתורי פניות/flows, משותף לשלושת הדפים — **אותו endpoint, חייב להישאר מסונכרן אם נוגעים בו** |
+| `chat.html` | Apps Script `AKfycbwaRm...` | קטגוריות/שאלות/תשובות של שאלות נפוצות |
+| `chat-b.html` | Apps Script `AKfycbwnNK...` | שליחת ליד (שיבוץ שיעור על בסיס מקום פנוי) |
+| `send-message.html` (טעינת נמענים) | Apps Script (מקושר לדומיין `brawnshtein.co.il`) `AKfycbx6Uz...` | טוען רשימת נמענים מסוננת |
+| `send-message.html` (איפוס) | Apps Script `AKfycbzVn9...` | מאפס את גליון הנמענים |
+| `send-message.html` (שליחה) | Make.com webhook `hook.eu2.make.com/2b96fig78b9txx26dlj5a0rhlrj2pvho` | מפעיל שליחת הודעה בכמות |
+| `logs.html` | Apps Script `AKfycbw9Wv...` | קריאת לוג השליחות |
 
-**None of these are ours to change.** Any refactor of the pages above must
-preserve the exact request shape (query params, POST body JSON, headers) each
-page currently sends, since we don't control the Apps Script code.
+**אף אחד מאלה אינו שלנו לשנות.** כל שינוי בדפים למעלה חייב לשמר במדויק את
+צורת הבקשה (פרמטרי query, גוף POST בפורמט JSON, headers) שכל דף שולח כיום,
+מכיוון שאין לנו שליטה על קוד ה-Apps Script.
 
 ---
 
-## 4. Internal link graph (site navigation)
+## 4. גרף קישורים פנימי (ניווט באתר)
 
 ```
 index.html ──> admin.html, ai-tools.html, zoom-invite.html
-                (+ external: Cardcom invoice, Google Form)
+               (+ חיצוני: חשבונית Cardcom, טופס Google)
 admin.html ──> send-message.html, payment-links.html, houston-dashboard.html
-               (+ external: mailing app, WP form, Google Doc/Sheet, Houston chat app)
-teachers.html ──> math-prime.html, physics.html*, english.html*, grammar.html*   (* dead)
-ai-tools.html ──> (all external AI sites)
-zoom-invite.html ──> (external Zoom links only)
-payment-links.html ──> (external Cardcom links only)
+               (+ חיצוני: אפליקציית דיוור, טופס WP, מסמך/גליון Google, אפליקציית צ'אט יוסטון)
+teachers.html ──> math-prime.html, physics.html*, english.html*, grammar.html*   (* מת)
+ai-tools.html ──> (כל אתרי ה-AI החיצוניים)
+zoom-invite.html ──> (קישורי זום חיצוניים בלבד)
+payment-links.html ──> (קישורי Cardcom חיצוניים בלבד)
 send-message.html ──> logs.html
-logs.html ──> send-message.html (back link)
+logs.html ──> send-message.html (קישור חזרה)
 
 math.html ──> math-a.html, math-b.html, math-c.html
-math-prime.html ──> math-a.html, math-b.html, math-c.html   (duplicate of math.html)
+math-prime.html ──> math-a.html, math-b.html, math-c.html   (כפילות של math.html)
 math-a.html ──> math-1..6.html
 math-b.html ──> math-7..9.html
 math-c.html ──> math-10.html, math-11.html, math-12.html
 math-10.html ──> math-10-3p/4p/5p.html
 math-11.html ──> math-11-3p/4p/5p.html
 math-12.html ──> math-12-3p/4p/5p.html
-(all leaf math-*.html ──> external Drive links; back-link inconsistently points to
- math.html, math-prime.html, or the parent picker — not standardized)
+(כל דפי העלה math-*.html ──> קישורי Drive חיצוניים; קישור החזרה מצביע
+ בחוסר עקביות ל-math.html, ל-math-prime.html, או לבורר האב — לא מתוקנן)
 
-houston-dashboard.html ──> flow.html?flowKey=X (dynamic, per flow)
-flow.html ──> (back to admin.html / history.back())
-finished.html ──> (linked from flow.html context, reached via flowKey)
+houston-dashboard.html ──> flow.html?flowKey=X (דינמי, לפי flow)
+flow.html ──> (חזרה ל-admin.html / history.back())
+finished.html ──> (מקושר מהקשר flow.html, מגיעים אליו דרך flowKey)
 
 tasks/tasks.html ──> tasks/owner.html?owner=X&status=Y
-tasks/owner.html ──> (back to admin.html)
+tasks/owner.html ──> (חזרה ל-admin.html)
 ```
 
-Note: `math.html` and `math-prime.html` are **functionally identical pages**
-reached from two different entry points (`index.html`'s implicit math
-discovery is actually via `ai-tools.html`→ nothing; the real entries are
-`teachers.html` → `math-prime.html`, and nothing currently links to
-`math.html` directly except itself being orphaned — worth confirming in
-Phase 3 whether `math.html` is unreferenced and can become a pure redirect).
+הערה: `math.html` ו-`math-prime.html` הם **דפים זהים מבחינה פונקציונלית**
+המגיעים משתי נקודות כניסה שונות (הכניסה האמיתית היא `teachers.html` →
+`math-prime.html`; דבר לא מקשר כיום ל-`math.html` באופן ישיר חוץ מעצמו —
+כדאי לוודא בשלב 3 האם `math.html` אכן יתום וניתן להפוך אותו לרידיירקט
+טהור).
 
 ---
 
-## 5. Accessibility / responsiveness spot-findings (pre-Phase-4)
+## 5. ממצאי נגישות/רספונסיביות ראשוניים (טרם שלב 4)
 
-- No page declares more than one `<h1>`... actually most pages use **zero**
-  `<h1>` and put the title in an `<h2>` inside `.hero-content` — semantic
-  heading level is wrong site-wide.
-- No `<main>`/`<header>`/`<footer>` landmarks on most math pages (raw `<div>` +
-  `<header class="hero">` + `<main>` inconsistently present).
-- No page has a `<footer>` at all.
-- Dropdown menu (`dropdown-menu`) is toggled via inline `onclick` and plain
-  `style.display`, with no `aria-expanded`, no keyboard handling, no focus
-  trap — not accessible.
-- Buttons like `.menu-toggle` have no `aria-label` (icon-only button).
-- Color contrast not yet measured (Phase 5 Lighthouse pass will quantify).
+- אף דף לא מכריז יותר מ-`<h1>` אחד... למעשה רוב הדפים משתמשים ב-**אפס**
+  `<h1>` ושמים את הכותרת ב-`<h2>` בתוך `.hero-content` — רמת הכותרת
+  הסמנטית שגויה בכל האתר.
+- אין ציוני דרך (landmarks) `<main>`/`<header>`/`<footer>` ברוב דפי
+  המתמטיקה (`<div>` גולמי + `<header class="hero">` + `<main>` בחוסר
+  עקביות).
+- אין `<footer>` בכלל באף דף.
+- תפריט הנפתח (`dropdown-menu`) מוחלף באמצעות `onclick` מוטמע ו-
+  `style.display` פשוט, ללא `aria-expanded`, ללא טיפול במקלדת, ללא לכידת
+  פוקוס — לא נגיש.
+- לכפתורים כמו `.menu-toggle` אין `aria-label` (כפתור אייקון בלבד).
+- ניגודיות צבעים טרם נמדדה (תבוצע כימות בבדיקת Lighthouse בשלב 5).
 
 ---
 
-## 6. Summary counts
+## 6. סיכום מספרים
 
-- 35 HTML pages, ~8,400 total lines, **0 external JS/CSS files shared beyond
-  `styles.css`** (math pages, chat pages, ops pages all still inline their own
-  styles on top of it).
-- 7 distinct Google Apps Script endpoints + 1 Make.com webhook to preserve exactly.
-- 3 dead internal links (`physics.html`, `english.html`, `grammar.html`).
-- 2 unreferenced image assets.
-- 1 favicon inconsistency (root vs `icons/` mismatch).
-- 1 duplicate stage-picker page (`math.html` vs `math-prime.html`).
+- 35 דפי HTML, כ-8,400 שורות בסך הכול, **אפס קבצי JS/CSS חיצוניים משותפים
+  מעבר ל-`styles.css`** (דפי מתמטיקה, דפי צ'אט, דפי תפעול — כולם עדיין
+  מטמיעים סגנונות משלהם מעל ה-CSS המשותף).
+- 7 endpoints נפרדים של Google Apps Script + webhook אחד של Make.com
+  שיש לשמר במדויק.
+- 3 קישורים פנימיים מתים (`physics.html`, `english.html`, `grammar.html`).
+- 2 נכסי תמונה לא מקושרים.
+- חוסר עקביות אחד בפייביקון (שורש לעומת `icons/`).
+- דף בורר-שלב כפול אחד (`math.html` לעומת `math-prime.html`).
 
-See `docs/PLAN.md` for the proposed migration strategy.
+ראו `docs/PLAN.md` עבור אסטרטגיית ההגירה המוצעת.

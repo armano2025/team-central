@@ -3,186 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>מתמטיקה – בחירת כיתה</title>
-
-  <!-- CSS הראשי של האפליקציה -->
-  <link rel="stylesheet" href="styles.css" />
+  <title>מתמטיקה | צוות בראונשטיין</title>
+  <meta name="description" content="דפי עבודה ומשאבי הוראה במתמטיקה לכל הכיתות והרמות." />
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="icons/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
-  <meta name="theme-color" content="#3498db" />
-  <script src="https://unpkg.com/feather-icons"></script>
-
-  <style>
-    body {
-      font-family: 'Rubik', sans-serif;
-      background: #fafafa;
-      margin: 0; padding: 0;
-    }
-    .icon-small {
-      width: 20px; height: 20px; margin-left: 8px;
-    }
-    .top-right-controls {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 16px;
-    }
-    .dropdown-menu {
-      display: none; position: absolute; top: 50px; right: 16px;
-      background: #fff; border: 1px solid #ccc; border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1); z-index: 1000;
-    }
-    .dropdown-menu button {
-      display: flex; align-items: center; width: 100%;
-      padding: 8px 12px; background: none; border: none;
-      font-family: inherit; font-size: 14px; cursor: pointer;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #3b82f6, #34d399);
-      color: #fff; text-align: center; padding: 32px 16px;
-    }
-    .hero-content h2 {
-      margin: 0; font-size: 28px;
-    }
-    .hero-content p {
-      margin: 8px 0 0; font-size: 16px; opacity: 0.9;
-    }
-    .preview-btn {
-      display: inline-block;
-      margin-top: 16px;
-      margin-left: 8px;
-      padding: 10px 20px;
-      background: #e67e22;
-      color: #fff;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 500;
-      transition: background .1s, color .1s;
-    }
-    .preview-btn:hover {
-      background: #d35400;
-    }
-
-    /* תוכן */
-    .content {
-      max-width: 800px;
-      margin: 24px auto 32px;
-      padding: 0 16px;
-      text-align: center;
-    }
-    .content h2 {
-      font-size: 22px; color: #333; margin-bottom: 16px;
-    }
-    .grade-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill,minmax(120px,1fr));
-      gap: 16px;
-    }
-    .grade-card {
-      background: #3498db; color: #fff; border-radius: 8px;
-      padding: 16px; text-decoration: none;
-      font-size: 16px; font-weight: 500;
-      display: flex; align-items: center; justify-content: center;
-      transition: background .1s, transform .1s;
-    }
-    .grade-card:hover {
-      background: #2779bd; transform: translateY(-2px);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <meta name="theme-color" content="#2874a6" />
 </head>
-<body onload="feather.replace()">
+<body>
 
-  <!-- תפריט עליון -->
-  <div class="top-right-controls">
-    <a href="index.html" title="דף הבית">
-      <i data-feather="home" class="icon-small"></i>
-    </a>
-    <button class="menu-toggle" onclick="toggleMenu()">
-      <i data-feather="menu"></i>
-    </button>
-    <div id="dropdownMenu" class="dropdown-menu">
-      <button id="share-button">
-        <i data-feather="share-2" class="icon-small"></i> שתף
-      </button>
-      <button id="dark-toggle">
-        <i data-feather="moon" class="icon-small"></i> מצב כהה
-      </button>
-    </div>
-  </div>
+  <div data-layout="header" data-audience="teacher"></div>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="hero-content">
-      <h2>מתמטיקה</h2>
-      <p>בחר כיתה כדי לגשת לדפי עבודה</p>
-      <a
-        href="https://pop.education.gov.il/tchumey_daat/matmatika/"
-        target="_blank"
-        class="preview-btn"
-      >
-        תכנית הלימודים
-      </a>
-      <a
-        href="https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/tashpav/mafmar-tashpav.pdf"
-        target="_blank"
-        class="preview-btn"
-      >
-        חוזר מפמ״ר שנה״ל תשפ״ו במתמטיקה חט״ב - חט״ע
-      </a>
-      <a
-        href="https://drive.google.com/file/d/1AmdzB2AT1QMOVqhgqKGpjO9qhX6TQqmK/view?usp=drivesdk"
-        target="_blank"
-        class="preview-btn"
-      >
-        חוזר מפמ״ר מתמטיקה תשפ״ו בחינוך היסודי
-      </a>
-    </div>
-  </header>
-
-  <!-- בחירת כיתה -->
   <main>
-    <div class="content">
-      <h2>בחר כיתה</h2>
-      <div class="grade-grid">
-        <a href="math-1.html"  class="grade-card">כיתה א</a>
-        <a href="math-2.html"  class="grade-card">כיתה ב</a>
-        <a href="math-3.html"  class="grade-card">כיתה ג</a>
-        <a href="math-4.html"  class="grade-card">כיתה ד</a>
-        <a href="math-5.html"  class="grade-card">כיתה ה</a>
-        <a href="math-6.html"  class="grade-card">כיתה ו</a>
-        <a href="math-7.html"  class="grade-card">כיתה ז</a>
-        <a href="math-8.html"  class="grade-card">כיתה ח</a>
-        <a href="math-9.html"  class="grade-card">כיתה ט</a>
-        <a href="math-10.html" class="grade-card">כיתה י</a>
-        <a href="math-11.html" class="grade-card">כיתה יא</a>
-        <a href="math-12.html" class="grade-card">כיתה יב</a>
+    <header class="hero">
+      <div class="hero__inner">
+        <h1 id="pageTitle">מתמטיקה</h1>
+        <p id="pageSubtitle">טוען…</p>
       </div>
+    </header>
+
+    <nav id="crumbs" class="container text-center mt-4" aria-label="ניווט בתוך מתמטיקה" hidden></nav>
+
+    <section id="content" class="tile-grid" aria-label="בחירה"></section>
+
+    <div id="errBox" class="container container--narrow" hidden>
+      <div class="alert alert--error">שגיאה בטעינת רשימת התכנים. נסו לרענן את הדף.</div>
     </div>
   </main>
 
-  <!-- סקריפטים -->
+  <div data-layout="footer"></div>
+
+  <script src="assets/js/layout.js"></script>
   <script>
-    function toggleMenu() {
-      const menu = document.getElementById('dropdownMenu');
-      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-    }
-    document.getElementById('dark-toggle').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark-mode');
-      isDark ? localStorage.setItem('dark-mode', '1') : localStorage.removeItem('dark-mode');
-    });
-    if (localStorage.getItem('dark-mode') === '1') {
-      document.documentElement.classList.add('dark-mode');
-    }
-    document.getElementById('share-button').addEventListener('click', () => {
-      if (navigator.share) {
-        navigator.share({
-          title: 'מתמטיקה – בחירת כיתה',
-          text: 'בחר כיתה לצפייה בדפי עבודה',
-          url: location.href
+    /* ============================================================
+       תבנית מתמטיקה — דף אחד לכל העץ, מונע מ-math-exercises.json
+       ניתוב: math.html                        → בורר שלב
+               math.html?stage=a               → בורר כיתה
+               math.html?stage=a&grade=3       → דף משאבים (עלה)
+               math.html?stage=c&grade=10      → בורר יחידה
+               math.html?stage=c&grade=10&unit=3 → דף משאבים (עלה)
+       ============================================================ */
+    (function () {
+      'use strict';
+
+      var qs = new URLSearchParams(location.search);
+      var stage = qs.get('stage');
+      var grade = qs.get('grade');
+      var unit  = qs.get('unit');
+
+      var elTitle = document.getElementById('pageTitle');
+      var elSub   = document.getElementById('pageSubtitle');
+      var elCrumbs = document.getElementById('crumbs');
+      var elContent = document.getElementById('content');
+      var elErr = document.getElementById('errBox');
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
         });
-      } else {
-        alert('שיתוף לא נתמך בדפדפן זה');
       }
-    });
+
+      function setHead(title, subtitle) {
+        elTitle.textContent = title;
+        elSub.textContent = subtitle || '';
+        elSub.hidden = !subtitle;
+        document.title = title + ' | צוות בראונשטיין';
+      }
+
+      function tiles(items) {
+        elContent.className = 'tile-grid';
+        elContent.innerHTML = items.map(function (it) {
+          return '<a class="tile" href="' + esc(it.href) + '">' + esc(it.label) + '</a>';
+        }).join('');
+      }
+
+      /* דף עלה: כפתורי משאבים גדולים במרכז */
+      function leafLinks(links) {
+        elContent.className = 'container container--narrow py-4 flex-col gap-3';
+        elContent.innerHTML = links.map(function (l) {
+          return '<a class="btn btn--primary btn--block" target="_blank" rel="noopener" href="' +
+            esc(l.url) + '">' + esc(l.label) + '</a>';
+        }).join('');
+      }
+
+      function crumbs(items) {
+        elCrumbs.hidden = false;
+        elCrumbs.innerHTML = items.map(function (c, i) {
+          if (i === items.length - 1 || !c.href) return '<span class="muted">' + esc(c.label) + '</span>';
+          return '<a href="' + esc(c.href) + '">' + esc(c.label) + '</a>';
+        }).join(' <span class="muted" aria-hidden="true">‹</span> ');
+      }
+
+      function render(data) {
+        var s = stage && data.stages[stage];
+
+        /* ---- שורש: בורר שלב + משאבי משרד החינוך ---- */
+        if (!s) {
+          setHead(data.root.title, data.root.subtitle);
+          tiles(Object.keys(data.stages).map(function (k) {
+            return { href: 'math.html?stage=' + k, label: data.stages[k].title };
+          }));
+          if (data.root.resources && data.root.resources.length) {
+            var res = document.createElement('div');
+            res.className = 'container container--narrow py-4 flex-col gap-2';
+            res.innerHTML = '<h2 class="text-center mb-2">חוזרים ותכניות לימודים</h2>' +
+              data.root.resources.map(function (r) {
+                return '<a class="btn btn--ghost btn--block" target="_blank" rel="noopener" href="' +
+                  esc(r.url) + '">' + esc(r.label) + '</a>';
+              }).join('');
+            elContent.after(res);
+          }
+          return;
+        }
+
+        var crumbBase = [{ label: 'מתמטיקה', href: 'math.html' }];
+
+        /* ---- בורר כיתה בתוך שלב ---- */
+        var g = grade && s.grades[grade];
+        if (!g) {
+          setHead(s.title, s.subtitle);
+          crumbs(crumbBase.concat([{ label: s.title }]));
+          tiles(Object.keys(s.grades).map(function (k) {
+            return { href: 'math.html?stage=' + stage + '&grade=' + k, label: 'כיתה ' + hebGrade(k) };
+          }));
+          return;
+        }
+
+        crumbBase.push({ label: s.title, href: 'math.html?stage=' + stage });
+
+        /* ---- כיתה עם יחידות (חטיבה עליונה) ---- */
+        if (g.units) {
+          var u = unit && g.units[unit];
+          if (!u) {
+            setHead(g.title, g.subtitle);
+            crumbs(crumbBase.concat([{ label: g.title }]));
+            tiles(Object.keys(g.units).map(function (k) {
+              return { href: 'math.html?stage=' + stage + '&grade=' + grade + '&unit=' + k, label: k + ' יחידות' };
+            }));
+            return;
+          }
+          setHead(u.title, u.subtitle);
+          crumbs(crumbBase.concat([
+            { label: g.title, href: 'math.html?stage=' + stage + '&grade=' + grade },
+            { label: unit + ' יחידות' }
+          ]));
+          leafLinks(u.links);
+          return;
+        }
+
+        /* ---- דף עלה של כיתה (יסודי / חטיבת ביניים) ---- */
+        setHead(g.title, g.subtitle);
+        crumbs(crumbBase.concat([{ label: g.title }]));
+        leafLinks(g.links);
+      }
+
+      /* אות עברית לכיתה */
+      function hebGrade(n) {
+        var map = { '1': 'א', '2': 'ב', '3': 'ג', '4': 'ד', '5': 'ה', '6': 'ו',
+                    '7': 'ז', '8': 'ח', '9': 'ט', '10': 'י', '11': 'יא', '12': 'יב' };
+        return map[n] || n;
+      }
+
+      fetch('assets/data/math-exercises.json', { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(render)
+        .catch(function (e) {
+          console.error('math template load failed:', e);
+          elSub.hidden = true;
+          elErr.hidden = false;
+        });
+    })();
   </script>
 </body>
 </html>

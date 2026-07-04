@@ -5,11 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ניהול משימות – לוח ראשי</title>
 
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="./tasks.css" />
   <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/utilities.css" />
+  <link rel="stylesheet" href="./tasks.css" />
 </head>
 <body>
+
+  <div data-layout="header" data-audience="admin"></div>
 
   <!-- פס טעינה עליון (נשלט ע"י JS) -->
   <div id="topLoader" class="top-loader" hidden></div>
@@ -107,10 +116,12 @@
 
   <!-- מראה ספינר בעת ניווט -->
   <script>
-    const heroSpinner = document.getElementById('heroSpinner');
+    const heroSpinnerEl = document.getElementById('heroSpinner');
     document.querySelectorAll('[data-show-spinner]').forEach(a=>{
-      a.addEventListener('click', () => { if (heroSpinner) heroSpinner.hidden = false; });
+      a.addEventListener('click', () => { if (heroSpinnerEl) heroSpinnerEl.hidden = false; });
     });
   </script>
+  <div data-layout="footer"></div>
+  <script src="../assets/js/layout.js"></script>
 </body>
 </html>

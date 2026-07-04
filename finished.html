@@ -5,62 +5,26 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>יוסטון – הסתיימו</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
   <script src="https://unpkg.com/feather-icons"></script>
 
-  <style>
-    .top-buttons { gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
-    .top-buttons a, .top-buttons button { padding: 8px 12px; border-radius: 10px; font-size: .95rem; }
-
-    .hero .chips { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
-    .chip {
-      background: rgba(255,255,255,.22); color: #fff; padding: 10px 12px;
-      border-radius: 999px; font-weight: 600; backdrop-filter: blur(2px);
-    }
-    .chip .num { font-size: 1.25rem; margin-inline-start: 6px; }
-
-    .toolbar { display: grid; grid-template-columns: 1fr auto; gap: 10px; max-width: 1000px; margin: 8px auto 14px; }
-    .search-input {
-      background: var(--color-surface); border: none; border-radius: var(--border-radius);
-      padding: 10px 12px; font-size: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); outline: none;
-    }
-
-    .list { max-width: 1100px; margin: 0 auto; }
-    .row {
-      display: grid; gap: 8px; grid-template-columns: 1.2fr 0.9fr 0.9fr 1fr 1fr auto;
-      align-items: center;
-      background: var(--color-surface); border-radius: var(--border-radius);
-      box-shadow: 0 2px 8px rgba(0,0,0,.08);
-      padding: 10px 12px; margin-bottom: 10px; text-align: right;
-      font-size: .95rem;
-    }
-    .row .muted { opacity: .7; font-size: .9rem; }
-    .row .tag { background: rgba(0,0,0,.06); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
-    .row details { grid-column: 1 / -1; background: rgba(0,0,0,.03); border-radius: 10px; padding: 8px 10px; }
-    .full-grid { display: grid; gap: 6px; grid-template-columns: 1fr 1fr; margin-top: 8px; font-size: .9rem; }
-    .full-grid .cell { background: #fff; border-radius: 8px; padding: 6px 8px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
-    .full-grid .cell b { display:inline-block; min-width:120px; opacity:.7; }
-
-    @media (max-width: 780px) {
-      .row { grid-template-columns: 1fr; gap: 6px; }
-      .row > * { margin-bottom: 2px; }
-    }
-
-    .empty { opacity:.6; text-align:center; padding: 18px 10px; }
-  </style>
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <link rel="stylesheet" href="assets/css/pages/finished.css" />
 </head>
 <body>
 
-  <!-- ניווט עליון -->
-  <nav class="top-buttons" aria-label="ניווט עליון">
-    <a href="javascript:void(0)" onclick="history.back()" title="חזור"><i data-feather="arrow-right"></i> חזור</a>
-    <a href="houston-dashboard.html" title="דאשבורד"><i data-feather="grid"></i> דאשבורד</a>
-    <a href="admin.html" title="עמוד אדמין"><i data-feather="settings"></i> אדמין</a>
+  <div data-layout="header" data-audience="admin"></div>
+
+  <nav class="top-buttons" aria-label="פעולות">
     <button id="refresh-btn" type="button" title="ריענון"><i data-feather="rotate-cw"></i> ריענון</button>
     <button id="sheet-btn" type="button" title="לגליון הנתונים"><i data-feather="table"></i> לגליון</button>
     <button id="export-btn" type="button" title="ייצוא ל־CSV"><i data-feather="download"></i> CSV</button>
-    <button id="dark-toggle" type="button" title="מצב כהה / בהיר"><i data-feather="moon"></i></button>
   </nav>
 
   <!-- הירו -->
@@ -87,14 +51,6 @@
 
   <script>
     feather.replace();
-
-    if (localStorage.getItem('dark-mode') === '1') {
-      document.documentElement.classList.add('dark-mode');
-    }
-    document.getElementById('dark-toggle').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark-mode');
-      isDark ? localStorage.setItem('dark-mode','1') : localStorage.removeItem('dark-mode');
-    });
 
     const API_URL = "https://script.google.com/macros/s/AKfycbxagWMbWh-tmxa03Z_6Z7AQK1Hgp3G8AkcBPgvj6eYLQxBm5aNMrPB7FfEEzHp0BT0H/exec";
     const flowKey = new URLSearchParams(location.search).get('flowKey') || '';
@@ -217,5 +173,7 @@
 
     loadFinished();
   </script>
+  <div data-layout="footer"></div>
+  <script src="assets/js/layout.js"></script>
 </body>
 </html>

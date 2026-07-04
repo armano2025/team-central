@@ -1,0 +1,44 @@
+/* houston.css — סגנונות ייעודיים לדאשבורד יוסטון */
+    /* KPI chips בתוך ההירו */
+    .hero .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .chip{background:rgba(255,255,255,.22);color:#fff;padding:10px 12px;border-radius:999px;font-weight:600}
+    .chip .num{font-size:1.25rem;margin-inline-start:6px}
+
+    /* ===== Work Queue (רשימת משימות) ===== */
+    .queue{max-width:980px;margin:16px auto 8px}
+    .queue-head{display:flex;align-items:center;gap:8px;margin:0 12px 8px}
+    .queue-head h3{margin:0;font-size:1.05rem;font-weight:800}
+    .queue-list{display:flex;flex-direction:column;gap:10px;padding:0 12px}
+    .queue-item{
+      display:flex;align-items:center;gap:12px;
+      background:var(--card, #fff); border:1px solid var(--glass-brd,#e8eef7);
+      border-radius:14px; padding:12px 12px; text-decoration:none; color:inherit;
+      box-shadow:0 8px 22px rgba(15,23,42,.06);
+      transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .queue-item:hover,.queue-item:focus-visible{
+      transform:translateY(-1px);
+      border-color:#cbd5e1; outline:none;
+      box-shadow:0 14px 36px rgba(15,23,42,.10);
+    }
+    .qi-bar{width:6px;align-self:stretch;border-radius:10px}
+    .qi-icon{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:8px;background:var(--chip,#f1f5f9);border:1px solid var(--chip-brd,#e2e8f0)}
+    .qi-body{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+    .qi-title{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .qi-meta{display:flex;gap:6px;align-items:center;margin-inline-start:auto;white-space:nowrap}
+    .badge{display:inline-block;background:rgba(0,0,0,0.06);padding:4px 10px;border-radius:999px;font-size:.85rem;white-space:nowrap}
+    .qi-arrow{opacity:.7}
+
+    /* צבעים לפי סוג */
+    .bar-makeup{background:linear-gradient(180deg,#60a5fa,#93c5fd)}
+    .bar-reschedule{background:linear-gradient(180deg,#34d399,#a7f3d0)}
+    .bar-boost{background:linear-gradient(180deg,#f59e0b,#fde68a)}
+    .bar-billing{background:linear-gradient(180deg,#22c55e,#86efac)}
+    .bar-message{background:linear-gradient(180deg,#a78bfa,#ddd6fe)}
+    .bar-cancel{background:linear-gradient(180deg,#f87171,#fecaca)}
+
+    /* גריד הקטגוריות מתחת */
+    .cards-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+    .flow-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;width:100%}
+    .flow-title{font-weight:700;line-height:1.2;font-size:1.05rem}
+    .hint{opacity:.75}

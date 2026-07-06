@@ -110,7 +110,7 @@
   --transition-fast: 0.15s ease;
   --transition-base: 0.25s ease;
 
-  /* ---------- תאימות לאחור (שמות ותיקים מ-styles.css) ---------- */
+  /* ---------- תאימות לאחור (שמות ותיקים מהגרסה הקודמת) ---------- */
   --spacing: 16px;
   --border-radius: 12px;
 }

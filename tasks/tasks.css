@@ -1,4 +1,4 @@
-/* ===== Tasks – משתלב עם styles.css הראשי ===== */
+/* ===== Tasks – משתלב עם מערכת העיצוב המשותפת (assets/css) ===== */
 
 /* עוטף עמוד */
 .container {
@@ -107,3 +107,26 @@ html.dark-mode .btn.ghost { border-color: rgba(255,255,255,.22); }
 html.dark-mode .bubble-stats,
 html.dark-mode .card { color: rgba(255,255,255,.9); }
 html.dark-mode .stat-pill { background: rgba(245, 158, 11, .18); border-color: rgba(245, 158, 11, .45); }
+/* ===== הוצא מ-owner.html (שלד טעינה + שגיאה) ===== */
+    /* ====== טעינה (skeleton) ====== */
+    .loader-wrap { margin: 16px 0; display:none; }
+    .skeleton {
+      position: relative; overflow: hidden;
+      background: #f3f4f6; border-radius: 12px; height: 72px;
+      border: 1px solid #eee;
+    }
+    .skeleton + .skeleton { margin-top: 10px; }
+    .skeleton::after {
+      content: ""; position: absolute; inset: 0;
+      transform: translateX(-100%);
+      background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%,
+        rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 100%);
+      animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+
+    /* הודעת שגיאה */
+    .error-card {
+      border:1px solid #ef4444; color:#ef4444; background:#fff;
+      padding:14px; border-radius:12px; margin:16px 0;
+    }

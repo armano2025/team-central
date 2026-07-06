@@ -2,147 +2,64 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>לינקים לתשלומים</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>לינקים לתשלומים | צוות בראונשטיין</title>
+  <meta name="description" content="קישורי תשלום מאובטחים לשיעורים ומנויים." />
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="icons/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
-  <meta name="theme-color" content="#3498db" />
-  <script src="https://unpkg.com/feather-icons"></script>
-  <style>
-    .menu-toggle {
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 60px;
-      right: 10px;
-      background-color: #fff;
-      border: 1px solid #ccc;
-      z-index: 1000;
-      width: 160px;
-    }
-
-    .dropdown-menu button {
-      display: flex;
-      align-items: center;
-      padding: 10px;
-      width: 100%;
-      background: none;
-      border: none;
-      text-align: right;
-      font-family: inherit;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .top-right-controls {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      padding: 10px;
-    }
-
-    .top-right-controls .menu-toggle {
-      margin-left: 10px;
-    }
-
-    .icon-small {
-      width: 20px;
-      height: 20px;
-      margin-left: 8px;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <meta name="theme-color" content="#2874a6" />
 </head>
 <body>
 
-  <!-- תפריט עליון -->
-  <div class="top-right-controls">
-    <a href="index.html" title="בית"><i data-feather="home" class="icon-small"></i></a>
-    <button class="menu-toggle" onclick="toggleMenu()"><i data-feather="menu"></i></button>
-    <div id="dropdownMenu" class="dropdown-menu">
-      <button id="share-button"><i data-feather="share-2" class="icon-small"></i> שתף</button>
-      <button id="dark-toggle"><i data-feather="moon" class="icon-small"></i> מצב כהה</button>
-    </div>
-  </div>
+  <div data-layout="header" data-audience="admin"></div>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="hero-content">
-      <h2>לינקים לתשלומים</h2>
-      <p>בחרו את סוג השיעור לביצוע תשלום מהיר ומאובטח</p>
-    </div>
-  </header>
-
-  <!-- תשלומים -->
   <main>
-    <section class="cards-grid">
+    <header class="hero">
+      <div class="hero__inner">
+        <h1>לינקים לתשלומים</h1>
+        <p>בחרו את סוג השיעור לביצוע תשלום מהיר ומאובטח</p>
+      </div>
+    </header>
 
-      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/6baHiNC7UmeNSp0HslbQQ/PaymentSP" target="_blank">
-        <i data-feather="dollar-sign"></i>
-        <h3>1. שיעור חד פעמי</h3>
+    <section class="cards-grid" aria-label="קישורי תשלום">
+
+      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/6baHiNC7UmeNSp0HslbQQ/PaymentSP" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <h2>1. שיעור חד פעמי</h2>
       </a>
 
-      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/WKn2SoS3rEaX0bx9MOPoQA/PaymentSP" target="_blank">
-        <i data-feather="trending-up"></i>
-        <h3>2. שיעור תגבור</h3>
+      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/WKn2SoS3rEaX0bx9MOPoQA/PaymentSP" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <h2>2. שיעור תגבור</h2>
       </a>
 
-      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/uL4b5SXHEWgS04XwpNZtg/PaymentSP" target="_blank">
-        <i data-feather="calendar"></i>
-        <h3>3. הקמת מנוי (אמצע חודש)</h3>
+      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/uL4b5SXHEWgS04XwpNZtg/PaymentSP" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <h2>3. הקמת מנוי (אמצע חודש)</h2>
       </a>
 
-      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/SiXbQNgF9kGVjhCssDTFgg/PaymentSP" target="_blank">
-        <i data-feather="calendar"></i>
-        <h3>4. הקמת מנוי (תחילת חודש)</h3>
+      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/SiXbQNgF9kGVjhCssDTFgg/PaymentSP" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        <h2>4. הקמת מנוי (תחילת חודש)</h2>
       </a>
 
-      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/PIfT20ZuUkGT8tvv2Sf78g/PaymentSP" target="_blank">
-        <i data-feather="edit"></i>
-        <h3>5. תשלום חופשי – לשימוש מזכירות</h3>
+      <a class="card" href="https://secure.cardcom.solutions/EA/EA5/PIfT20ZuUkGT8tvv2Sf78g/PaymentSP" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <h2>5. תשלום חופשי – לשימוש מזכירות</h2>
       </a>
 
     </section>
   </main>
 
-  <!-- Scripts -->
-  <script>
-    feather.replace();
+  <div data-layout="footer"></div>
 
-    function toggleMenu() {
-      const menu = document.getElementById('dropdownMenu');
-      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-    }
-
-    // מצב כהה
-    const darkToggle = document.getElementById('dark-toggle');
-    if (localStorage.getItem('dark-mode') === '1') {
-      document.documentElement.classList.add('dark-mode');
-    }
-    darkToggle.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark-mode');
-      isDark
-        ? localStorage.setItem('dark-mode', '1')
-        : localStorage.removeItem('dark-mode');
-    });
-
-    // שיתוף
-    document.getElementById('share-button').addEventListener('click', () => {
-      if (navigator.share) {
-        navigator.share({
-          title: 'צוות בראונשטיין',
-          text: 'ביצוע תשלום לשיעור או מנוי במרכז הלמידה',
-          url: location.href
-        }).catch(console.error);
-      } else {
-        alert('שיתוף אינו נתמך בדפדפן זה. נא העתיקו את הכתובת.');
-      }
-    });
-  </script>
-
+  <script src="assets/js/layout.js"></script>
 </body>
 </html>

@@ -1,0 +1,149 @@
+/* ============================================================
+   tokens.css — משתני העיצוב של team-central (מקור אמת יחיד)
+   פלטה: אבולוציה של הכחול/ירוק הקיימים (#3498db / #2ecc71)
+   מצב כהה: דריסה תחת html.dark-mode (תואם למנגנון הקיים)
+   ============================================================ */
+
+:root {
+  /* ---------- סולם כחול (ראשי) ---------- */
+  --blue-50:  #ecf5fb;
+  --blue-100: #d6eaf8;
+  --blue-200: #aed6f1;
+  --blue-300: #85c1e9;
+  --blue-400: #5dade2;
+  --blue-500: #3498db;
+  --blue-600: #2e86c1;
+  --blue-700: #2874a6;
+  --blue-800: #21618c;
+  --blue-900: #1b4f72;
+
+  /* ---------- סולם ירוק (משני) ---------- */
+  --green-50:  #eafaf1;
+  --green-100: #d5f5e3;
+  --green-200: #abebc6;
+  --green-300: #82e0aa;
+  --green-400: #58d68d;
+  --green-500: #2ecc71;
+  --green-600: #28b463;
+  --green-700: #239b56;
+  --green-800: #1d8348;
+  --green-900: #186a3b;
+
+  /* ---------- סולם אפור נייטרלי ---------- */
+  --gray-50:  #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+
+  /* ---------- צבעים סמנטיים ---------- */
+  --color-primary:        var(--blue-600);
+  --color-primary-strong: var(--blue-700);  /* טקסט לבן עליו עומד ב-AA */
+  --color-primary-soft:   var(--blue-50);
+  --color-secondary:      var(--green-600);
+  --color-accent:         #e67e22;           /* כתום קיים — נשמר לקריאות-לפעולה */
+  --color-accent-strong:  #ca6f1e;
+
+  --color-success:      var(--green-700);
+  --color-success-soft: var(--green-50);
+  --color-warning:      #b9770e;
+  --color-warning-soft: #fdf3e3;
+  --color-error:        #c0392b;
+  --color-error-soft:   #fdedec;
+  --color-info:         var(--blue-700);
+  --color-info-soft:    var(--blue-50);
+
+  /* ---------- משטחים וטקסט ---------- */
+  --color-bg:          var(--gray-100);
+  --color-surface:     #ffffff;
+  --color-surface-2:   var(--gray-50);
+  --color-text:        var(--gray-800);
+  --color-text-muted:  var(--gray-600);
+  --color-border:      var(--gray-200);
+  --color-on-primary:  #ffffff;
+
+  --gradient-hero: linear-gradient(135deg, var(--blue-600), var(--green-600));
+
+  /* ---------- טיפוגרפיה ---------- */
+  --font-base: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs:   0.8125rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --leading-tight:  1.25;
+  --leading-normal: 1.6;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold:   700;
+
+  /* ---------- ריווח (בסיס 4px) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---------- עיגול פינות ---------- */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-full: 999px;
+
+  /* ---------- צללים (3 רמות) ---------- */
+  --shadow-1: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-2: 0 4px 12px rgba(15, 23, 42, 0.10);
+  --shadow-3: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+  /* ---------- מעברים ---------- */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+
+  /* ---------- תאימות לאחור (שמות ותיקים מהגרסה הקודמת) ---------- */
+  --spacing: 16px;
+  --border-radius: 12px;
+}
+
+/* ============================================================
+   מצב כהה — דריסת משתנים בלבד; שאר ה-CSS לא צריך לדעת על זה
+   ============================================================ */
+html.dark-mode {
+  --color-primary:        var(--blue-400);
+  --color-primary-strong: var(--blue-500);
+  --color-primary-soft:   rgba(93, 173, 226, 0.12);
+  --color-secondary:      var(--green-400);
+
+  --color-success:      var(--green-400);
+  --color-success-soft: rgba(88, 214, 141, 0.12);
+  --color-warning:      #f5b041;
+  --color-warning-soft: rgba(245, 176, 65, 0.12);
+  --color-error:        #ec7063;
+  --color-error-soft:   rgba(236, 112, 99, 0.12);
+  --color-info:         var(--blue-300);
+  --color-info-soft:    rgba(133, 193, 233, 0.12);
+
+  --color-bg:         #101a2b;
+  --color-surface:    #1a2740;
+  --color-surface-2:  #223252;
+  --color-text:       #e8eef7;
+  --color-text-muted: #9fb1c8;
+  --color-border:     rgba(255, 255, 255, 0.14);
+  --color-on-primary: #0f172a;
+
+  --gradient-hero: linear-gradient(135deg, var(--blue-800), var(--green-800));
+
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.5);
+}

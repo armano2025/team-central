@@ -4,39 +4,24 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>לוג השליחות – בראונשטיין</title>
-  <link rel="stylesheet" href="styles.css"/>
   <script src="https://unpkg.com/feather-icons"></script>
-  <style>
-    /* רקע אדום קל רק לכישלון */
-    .card.fail {
-      background-color: #fdecea;
-    }
-    /* חיתוך טקסט והצגת החלק הנוסף בהקלקה */
-    .full-message { display: none; white-space: pre-wrap; }
-    .read-more {
-      color: var(--color-accent);
-      cursor: pointer;
-      text-decoration: underline;
-      font-size: 0.9rem;
-      margin-left: 4px;
-    }
-    /* קומפקטי יותר לקלט וסלקט */
-    .log-controls input,
-    .log-controls select {
-      min-width: 200px;
-      padding: 8px 12px;
-      border-radius: var(--border-radius);
-      border: 1px solid #ccc;
-      font-size: 0.95rem;
-    }
-  </style>
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <link rel="stylesheet" href="assets/css/pages/logs.css" />
 </head>
 <body>
 
-  <!-- ניווט עליון כמו בשאר האפליקציה -->
-  <div class="top-buttons">
-    <a href="send-message.html"><i data-feather="arrow-right-circle"></i> חזור</a>
-    <button id="refreshBtn"><i data-feather="refresh-cw"></i> רענן</button>
+  <div data-layout="header" data-audience="admin"></div>
+
+  <div class="top-buttons" aria-label="פעולות">
+    <a href="send-message.html" class="btn btn--ghost">חזרה להודעות תפוצה</a>
+    <button id="refreshBtn" class="btn btn--secondary"><i data-feather="refresh-cw"></i> רענן</button>
   </div>
 
   <!-- Hero כמו בשאר הדפים -->
@@ -166,5 +151,7 @@
       loadLog();
     };
   </script>
+  <div data-layout="footer"></div>
+  <script src="assets/js/layout.js"></script>
 </body>
 </html>

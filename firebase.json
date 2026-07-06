@@ -15,6 +15,133 @@
         "source": "**",
         "destination": "/index.html"
       }
+    ],
+    "redirects": [
+      {
+        "source": "/math-prime.html",
+        "destination": "/math.html",
+        "type": 301
+      },
+      {
+        "source": "/math-a.html",
+        "destination": "/math.html?stage=a",
+        "type": 301
+      },
+      {
+        "source": "/math-1.html",
+        "destination": "/math.html?stage=a&grade=1",
+        "type": 301
+      },
+      {
+        "source": "/math-2.html",
+        "destination": "/math.html?stage=a&grade=2",
+        "type": 301
+      },
+      {
+        "source": "/math-3.html",
+        "destination": "/math.html?stage=a&grade=3",
+        "type": 301
+      },
+      {
+        "source": "/math-4.html",
+        "destination": "/math.html?stage=a&grade=4",
+        "type": 301
+      },
+      {
+        "source": "/math-5.html",
+        "destination": "/math.html?stage=a&grade=5",
+        "type": 301
+      },
+      {
+        "source": "/math-6.html",
+        "destination": "/math.html?stage=a&grade=6",
+        "type": 301
+      },
+      {
+        "source": "/math-b.html",
+        "destination": "/math.html?stage=b",
+        "type": 301
+      },
+      {
+        "source": "/math-7.html",
+        "destination": "/math.html?stage=b&grade=7",
+        "type": 301
+      },
+      {
+        "source": "/math-8.html",
+        "destination": "/math.html?stage=b&grade=8",
+        "type": 301
+      },
+      {
+        "source": "/math-9.html",
+        "destination": "/math.html?stage=b&grade=9",
+        "type": 301
+      },
+      {
+        "source": "/math-c.html",
+        "destination": "/math.html?stage=c",
+        "type": 301
+      },
+      {
+        "source": "/math-10.html",
+        "destination": "/math.html?stage=c&grade=10",
+        "type": 301
+      },
+      {
+        "source": "/math-10-3p.html",
+        "destination": "/math.html?stage=c&grade=10&unit=3",
+        "type": 301
+      },
+      {
+        "source": "/math-10-4p.html",
+        "destination": "/math.html?stage=c&grade=10&unit=4",
+        "type": 301
+      },
+      {
+        "source": "/math-10-5p.html",
+        "destination": "/math.html?stage=c&grade=10&unit=5",
+        "type": 301
+      },
+      {
+        "source": "/math-11.html",
+        "destination": "/math.html?stage=c&grade=11",
+        "type": 301
+      },
+      {
+        "source": "/math-11-3p.html",
+        "destination": "/math.html?stage=c&grade=11&unit=3",
+        "type": 301
+      },
+      {
+        "source": "/math-11-4p.html",
+        "destination": "/math.html?stage=c&grade=11&unit=4",
+        "type": 301
+      },
+      {
+        "source": "/math-11-5p.html",
+        "destination": "/math.html?stage=c&grade=11&unit=5",
+        "type": 301
+      },
+      {
+        "source": "/math-12.html",
+        "destination": "/math.html?stage=c&grade=12",
+        "type": 301
+      },
+      {
+        "source": "/math-12-3p.html",
+        "destination": "/math.html?stage=c&grade=12&unit=3",
+        "type": 301
+      },
+      {
+        "source": "/math-12-4p.html",
+        "destination": "/math.html?stage=c&grade=12&unit=4",
+        "type": 301
+      },
+      {
+        "source": "/math-12-5p.html",
+        "destination": "/math.html?stage=c&grade=12&unit=5",
+        "type": 301
+      }
     ]
   }
 }

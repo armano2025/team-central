@@ -2,10 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>צוות בראונשטיין – ADMIN</title>
-
-  <!-- SEO & Social -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADMIN | צוות בראונשטיין</title>
   <meta name="description" content="עמוד ADMIN – ניהול הודעות תפוצה, תשלומים ודו״חות חכמים." />
   <link rel="canonical" href="https://brawnshtein-team.web.app/admin.html" />
   <meta property="og:title" content="צוות בראונשטיין – ADMIN" />
@@ -13,114 +11,68 @@
   <meta property="og:image" content="icons/apple-touch-icon.png" />
   <meta property="og:url" content="https://brawnshtein-team.web.app/admin.html" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <!-- App Shell -->
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="icons/site.webmanifest" />
-  <meta name="theme-color" content="#3498db" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="https://unpkg.com/feather-icons"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <meta name="theme-color" content="#2874a6" />
 </head>
 <body>
 
-  <!-- ניווט עליון -->
-  <nav class="top-buttons" aria-label="ניווט עליון">
-    <a href="index.html" title="בית">
-      <i data-feather="home"></i>
-      בית
-    </a>
-    <button id="share-button" type="button" title="שתף">
-      <i data-feather="share-2"></i>
-      שתף
-    </button>
-    <button id="dark-toggle" type="button" title="מצב כהה / בהיר">
-      <i data-feather="moon"></i>
-      מצב כהה
-    </button>
-  </nav>
+  <div data-layout="header" data-audience="admin"></div>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="hero-content">
-      <h2>ניהול המשימות של הצוות</h2>
-      <p>פתחו, הקצו ועקבו אחרי משימות הצוות במקום אחד.</p>
-      <a class="cta-button" href="houston-dashboard.html">ניהול משימות</a>
-    </div>
-  </header>
-
-  <!-- כרטיסים -->
   <main>
+    <header class="hero">
+      <div class="hero__inner">
+        <h1>ניהול המשימות של הצוות</h1>
+        <p>פתחו, הקצו ועקבו אחרי משימות הצוות במקום אחד.</p>
+        <a class="btn btn--accent" href="houston-dashboard.html">ניהול משימות</a>
+      </div>
+    </header>
+
     <section class="cards-grid" aria-label="כלי אדמין">
-
       <a class="card" href="send-message.html">
-        <i data-feather="send"></i>
-        <h3>הודעות תפוצה</h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <h2>הודעות תפוצה</h2>
       </a>
-
       <a class="card" href="https://brawnshtein-smart-mailing.web.app" target="_blank" rel="noopener">
-        <i data-feather="mail"></i>
-        <h3>מערכת דיוור</h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <h2>מערכת דיוור</h2>
       </a>
-
       <a class="card" href="payment-links.html">
-        <i data-feather="credit-card"></i>
-        <h3>לינקים לתשלומים</h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <h2>לינקים לתשלומים</h2>
       </a>
-
       <a class="card" href="https://wordpress-1184560-4777160.cloudwaysapps.com/">
-        <i data-feather="edit-3"></i>
-        <h3>טופס רישום</h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <h2>טופס רישום</h2>
       </a>
-
       <a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLSdc_sc-6SS94v5G2BfybRu0e2JZEN8ZqHfN00KVFl9mg2IO_g/viewform" target="_blank" rel="noopener">
-        <i data-feather="file-text"></i>
-        <h3>תקנון בראונשטיין</h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <h2>תקנון בראונשטיין</h2>
       </a>
-
       <a class="card" href="https://docs.google.com/spreadsheets/d/1qZ_WObPt32JhTtk-1kOOthpl1tMXY8V0dAdjhYHQKVI/edit?gid=1316826418" target="_blank" rel="noopener">
-        <i data-feather="calendar"></i>
-        <h3>יומנים קבועים</h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <h2>יומנים קבועים</h2>
       </a>
-
       <a class="card" href="https://houston-69822.web.app" target="_blank" rel="noopener">
-        <i data-feather="message-circle"></i>
-        <h3>יוסטון - העוזר הדיגיטלי</h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
+        <h2>יוסטון - העוזר הדיגיטלי</h2>
       </a>
-
       <a class="card" href="houston-dashboard.html" title="יוסטון דאשבורד">
-        <i data-feather="layout"></i>
-        <h3>יוסטון דאשבורד</h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <h2>יוסטון דאשבורד</h2>
       </a>
-
     </section>
   </main>
 
-  <script>
-    feather.replace();
+  <div data-layout="footer"></div>
 
-    // מצב כהה
-    if (localStorage.getItem('dark-mode') === '1') {
-      document.documentElement.classList.add('dark-mode');
-    }
-
-    document.getElementById('dark-toggle').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark-mode');
-      isDark ? localStorage.setItem('dark-mode','1') : localStorage.removeItem('dark-mode');
-    });
-
-    // שיתוף
-    document.getElementById('share-button').addEventListener('click', () => {
-      if (navigator.share) {
-        navigator.share({
-          title: document.title,
-          text: 'צוות בראונשטיין – עמוד ADMIN',
-          url: location.href
-        }).catch(() => {});
-      } else {
-        alert('שיתוף אינו נתמך בדפדפן זה. ניתן להעתיק את הכתובת משורת הכתובת.');
-      }
-    });
-  </script>
+  <script src="assets/js/layout.js"></script>
 </body>
 </html>

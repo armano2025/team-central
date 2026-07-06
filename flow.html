@@ -7,124 +7,25 @@
   <title>Flow</title>
 
   <!-- בסיס (טיפוגרפיה + עיצוב גלובלי שלך) -->
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
   <script src="https://unpkg.com/feather-icons"></script>
 
-  <style>
-    :root{
-      --pad:12px; --radius:14px; --muted:.65; --chip:#eef2f7; --chip-brd:#e5e9f2;
-      --row-h:56px; --glass:rgba(255,255,255,.18); --brd:#e8e8ee; --soft:rgba(0,0,0,.05);
-      --in:#f59e0b; --work:#3b82f6; --done:#10b981; --bad:#ef4444;
-    }
-
-    /* ===== Top bar (גובה אחיד) ===== */
-    .top-buttons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px var(--pad)}
-    .top-buttons a,.top-buttons button{
-      display:inline-flex;align-items:center;gap:8px; height:40px; line-height:40px;
-      padding:0 12px;border-radius:10px;background:#e3efff;border:1px solid #cfe3ff;
-      font-weight:700; font-size:.95rem; color:#0f172a; cursor:pointer; text-decoration:none;
-    }
-    .top-buttons .ghost{background:transparent;border-color:#dfe5ef}
-    .top-buttons i{width:18px;height:18px}
-
-    /* ===== Hero ===== */
-    .hero{padding:0 var(--pad)}
-    .hero-card{
-      max-width:980px;margin:0 auto;background:linear-gradient(135deg,#60a5fa,#22c55e);
-      border-radius:18px;color:#fff;padding:18px; box-shadow:0 14px 40px rgba(15,23,42,.16);
-    }
-    .hero-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .hero h2{margin:0;font-size:clamp(1.4rem,1.1rem + 2vw,2.2rem);letter-spacing:-.02em}
-    .badges{display:flex;gap:8px;flex-wrap:wrap}
-    .badge-soft{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);
-      border:1px solid rgba(255,255,255,.35);padding:6px 10px;border-radius:999px;font-weight:700}
-    .segmented{display:inline-flex;background:rgba(255,255,255,.22);border-radius:12px;padding:4px}
-    .segmented button{
-      border:0;background:transparent;color:#fff;opacity:.85;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer
-    }
-    .segmented button[aria-pressed="true"]{background:#fff;color:#0f172a;opacity:1}
-
-    /* ===== Sticky search + filters ===== */
-    .toolbar{position:sticky;top:0;z-index:5; background:linear-gradient(180deg,#fff,rgba(255,255,255,.94));
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-bottom:1px solid #eef2f7}
-    .toolbar-inner{max-width:980px;margin:0 auto;padding:10px var(--pad)}
-    .searchline{display:flex;gap:8px;align-items:center}
-    .searchline input{flex:1 1 auto;padding:10px 12px;border:1px solid #ddd;border-radius:12px;font-size:15px}
-    .pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--chip-brd);
-      padding:6px 10px;border-radius:999px;font-size:.9rem}
-    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border:1px solid var(--chip-brd);
-      border-radius:999px;cursor:pointer;user-select:none}
-    .chip[aria-pressed="true"]{outline:2px solid #60a5fa; background:#edf5ff}
-
-    /* ===== List view (details rows) ===== */
-    .cols{max-width:980px;margin:12px auto;display:grid;grid-template-columns:1fr;gap:16px;padding:0 var(--pad)}
-    @media (min-width: 950px){ .cols{grid-template-columns:1fr 1fr} }
-    .group-head{display:flex;align-items:center;gap:8px;font-weight:800;margin:6px 2px 8px}
-    .group-head .dot{width:8px;height:8px;border-radius:50%}
-    .list .row{background:#fff;border:1px solid var(--brd);border-radius:14px;margin-bottom:10px;overflow:hidden}
-    .row[open]{box-shadow:0 8px 24px rgba(15,23,42,0.08)}
-    .row > summary{
-      list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;
-      align-items:center;min-height:var(--row-h);padding:8px 12px; text-align:right;
-    }
-    .row > summary::-webkit-details-marker{display:none}
-    .status-dot{width:10px;height:10px;border-radius:50%;background:var(--c,#9aa0a6);box-shadow:0 0 0 2px rgba(0,0,0,.06) inset}
-    .primary{ text-align:right }
-    .primary .name{font-weight:700;line-height:1.1}
-    .primary .sub{font-size:13px;opacity:var(--muted)}
-    .meta{font-size:12px;opacity:var(--muted);white-space:nowrap}
-    .row-body{padding:12px; text-align:right}
-
-    /* שורות "תווית: ערך" — מיושר לימין, מתאים למובייל */
-    .kv{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-    .line{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
-    .line .k{font-weight:800;white-space:nowrap}
-    .line .v{flex:1 1 auto;min-width:120px}
-
-    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px; justify-content:flex-start}
-    .controls select{padding:6px 10px;border:1px solid #ddd;border-radius:999px;background:#fff;font-size:14px}
-    textarea.admin-notes{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;resize:vertical;min-height:64px}
-    .more{margin-top:8px;padding-top:8px;border-top:1px dashed #e5e7eb}
-    .more .line{background:#fff;border:1px solid #eee;border-radius:10px;padding:8px 10px}
-    .line-actions{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}
-    .open-sheet{border:1px solid #e5e7eb;background:#fff;padding:6px 10px;border-radius:999px}
-
-    /* ===== Kanban ===== */
-    .kanban{max-width:980px;margin:14px auto;padding:0 var(--pad);display:grid;gap:10px;grid-template-columns:1fr}
-    @media (min-width:900px){ .kanban{grid-template-columns:1fr 1fr 1fr} }
-    .col{background:#f8fafc;border:1px solid #eef2f7;border-radius:14px;display:flex;flex-direction:column;min-height:260px}
-    .col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
-    .col-head .title{display:flex;align-items:center;gap:8px;font-weight:800}
-    .col-head .count{background:#fff;border:1px solid #e5e9f2;border-radius:999px;padding:4px 10px;font-weight:700}
-    .col-drop{padding:10px;display:flex;flex-direction:column;gap:10px;min-height:200px}
-    .card{background:#fff;border:1px solid #eaeef5;border-radius:12px;padding:10px;box-shadow:0 6px 16px rgba(15,23,42,.06); text-align:right}
-    .card.drag{opacity:.65;transform:scale(.98)}
-    .owner-dot{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#0f172a;background:#e8f0ff;border:1px solid #cfe3ff}
-    .mini{display:flex;align-items:center;gap:8px;justify-content:space-between; text-align:right}
-    .mini .name{font-weight:700}
-    .mini .sub{font-size:12px;opacity:.65}
-    .mini .right{display:flex;align-items:center;gap:8px}
-
-    /* ===== Utilities ===== */
-    .hint{opacity:.65}
-    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;background:rgba(0,0,0,.85);color:#fff;padding:10px 14px;border-radius:12px}
-    .error{color:#b00020;margin:10px var(--pad) 0}
-    .skeleton{background:linear-gradient(90deg,#f2f4f8,#e9edf4,#f2f4f8);background-size:200% 100%;animation:sk 1.1s infinite}
-    @keyframes sk{0%{background-position:0 0}100%{background-position:-200% 0}}
-    .empty{opacity:.65;padding:8px;text-align:center}
-    [hidden]{display:none!important}
-  </style>
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <link rel="stylesheet" href="assets/css/pages/flow.css" />
 </head>
 <body>
-  <!-- פס ניווט עליון (גובה אחיד) -->
-  <nav class="top-buttons">
-    <a class="ghost" href="javascript:void(0)" onclick="history.back()"><i data-feather="arrow-right"></i> חזור</a>
-    <a class="ghost" href="admin.html"><i data-feather="settings"></i> אדמין</a>
+  <div data-layout="header" data-audience="admin"></div>
+
+  <!-- פעולות דף -->
+  <nav class="top-buttons" aria-label="פעולות">
     <a id="sheetBtn" class="ghost" href="#" target="_blank" rel="noopener"><i data-feather="book-open"></i> גליון</a>
     <button id="refresh-btn" type="button" title="ריענון"><i data-feather="rotate-cw"></i> ריענון</button>
-    <button id="dark-toggle" type="button" title="מצב כהה/בהיר"><i data-feather="moon"></i></button>
   </nav>
 
   <!-- כותרת + מונים + מצב תצוגה -->
@@ -210,16 +111,6 @@
        JS – List + Kanban with sticky filters, drag & drop, autosave
        ========================================================= */
     feather.replace();
-
-    // Dark mode
-    (function(){
-      const root=document.documentElement;
-      if(localStorage.getItem('dark-mode')==='1') root.classList.add('dark-mode');
-      document.getElementById('dark-toggle').addEventListener('click',()=>{
-        const on=root.classList.toggle('dark-mode');
-        on?localStorage.setItem('dark-mode','1'):localStorage.removeItem('dark-mode');
-      });
-    })();
 
     // API helper
     const API_URL="https://script.google.com/macros/s/AKfycbxagWMbWh-tmxa03Z_6Z7AQK1Hgp3G8AkcBPgvj6eYLQxBm5aNMrPB7FfEEzHp0BT0H/exec";
@@ -589,5 +480,7 @@
       await loadMeta(); buildFilters(); await loadSheetLink(); await loadAll();
     })();
   </script>
+  <div data-layout="footer"></div>
+  <script src="assets/js/layout.js"></script>
 </body>
 </html>

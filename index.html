@@ -2,161 +2,69 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>צוות בראונשטיין</title>
-
-  <!-- Preconnect for Google Fonts -->
+  <meta name="description" content="הפורטל הפנימי של צוות בראונשטיין — יומן שיעורים, כלים ותשלומים." />
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="icons/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Main CSS -->
-  <link rel="stylesheet" href="styles.css" />
-
-  <!-- Favicons -->
-  <link rel="manifest" href="icons/site.webmanifest" />
-  <meta name="theme-color" content="#3498db" />
-  <script src="https://unpkg.com/feather-icons"></script>
-
-  <style>
-    .menu-toggle {
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 60px;
-      right: 10px;
-      background-color: #fff;
-      border: 1px solid #ccc;
-      z-index: 1000;
-      width: 160px;
-    }
-
-    .dropdown-menu button {
-      display: flex;
-      align-items: center;
-      padding: 10px;
-      width: 100%;
-      background: none;
-      border: none;
-      text-align: right;
-      font-family: inherit;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .top-right-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px;
-    }
-
-    .icon-small {
-      width: 20px;
-      height: 20px;
-      margin-left: 8px;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <meta name="theme-color" content="#2874a6" />
 </head>
 <body>
 
-  <!-- תפריט עליון -->
-  <div class="top-right-controls">
-    <div class="top-buttons">
-      <a href="admin.html">ADMIN</a>
-      <a href="teachers.html">צוות הוראה</a>
-    </div>
-    <button class="menu-toggle" onclick="toggleMenu()"><i data-feather="menu"></i></button>
-    <div id="dropdownMenu" class="dropdown-menu">
-      <button id="share-button"><i data-feather="share-2" class="icon-small"></i> שתף</button>
-      <button id="dark-toggle"><i data-feather="moon" class="icon-small"></i> מצב כהה</button>
-    </div>
-  </div>
+  <div data-layout="header" data-audience="student"></div>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="hero-content">
-      <h2>יומן השיעורים היומי</h2>
-      <p>בדוק את לוח הזמנים שלך בקליק אחד!</p>
-      <a
-        class="cta-button"
-        href="https://meaningfullearning.origami.ms/-/למידה-משמעותית/שיעורים---יומן"
-        target="_blank"
-      >
-        פתח את היומן
-      </a>
-    </div>
-  </header>
-
-  <!-- כותרת ראשית -->
-  <h1>צוות בראונשטיין</h1>
-
-  <!-- כפתורים -->
   <main>
-    <section class="cards-grid">
+    <header class="hero">
+      <div class="hero__inner">
+        <h1>יומן השיעורים היומי</h1>
+        <p>בדוק את לוח הזמנים שלך בקליק אחד!</p>
+        <a class="btn btn--accent"
+           href="https://meaningfullearning.origami.ms/-/למידה-משמעותית/שיעורים---יומן"
+           target="_blank" rel="noopener">
+          פתח את היומן
+        </a>
+      </div>
+    </header>
+
+    <h2 class="page-header">צוות בראונשטיין</h2>
+
+    <section class="cards-grid" aria-label="כלים מהירים">
       <a class="card" href="https://secure.cardcom.solutions/Accounts/Documents/Document.aspx?doctypeid=1">
-        <i data-feather="file-text"></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <h3>הפקת חשבונית מזומן</h3>
       </a>
       <a class="card" href="https://forms.gle/tfSaC93dagWhVKr4A">
-        <i data-feather="clock"></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <h3>דיווח שעות עבודה</h3>
       </a>
       <a class="card" href="ai-tools.html">
-        <i data-feather="cpu"></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
         <h3>כלי AI</h3>
       </a>
       <a class="card" href="zoom-invite.html">
-        <i data-feather="video"></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
         <h3>זימון לשיעור זום</h3>
+      </a>
+      <a class="card" href="teachers.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <h3>צוות הוראה</h3>
+      </a>
+      <a class="card" href="admin.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <h3>ADMIN</h3>
       </a>
     </section>
   </main>
 
-  <!-- Scripts -->
-  <script>
-    feather.replace();
+  <div data-layout="footer"></div>
 
-    function toggleMenu() {
-      const menu = document.getElementById('dropdownMenu');
-      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-    }
-
-    // מצב כהה
-    const darkToggle = document.getElementById('dark-toggle');
-    if (localStorage.getItem('dark-mode') === '1') {
-      document.documentElement.classList.add('dark-mode');
-    }
-    darkToggle.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark-mode');
-      isDark
-        ? localStorage.setItem('dark-mode', '1')
-        : localStorage.removeItem('dark-mode');
-    });
-
-    // שתף
-    document.getElementById('share-button').addEventListener('click', () => {
-      if (navigator.share) {
-        navigator.share({
-          title: 'צוות בראונשטיין',
-          text: 'בדוק את לוח השיעורים וכלים נוספים!',
-          url: location.href
-        }).catch(console.error);
-      } else {
-        alert('שיתוף אינו נתמך בדפדפן זה. נא העתק את הקישור ידנית.');
-      }
-    });
-  </script>
-
+  <script src="assets/js/layout.js"></script>
 </body>
 </html>

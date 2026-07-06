@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>מדריך סגנון | צוות בראונשטיין</title>
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <meta name="theme-color" content="#2874a6" />
+</head>
+<body>
+
+  <div data-layout="header" data-audience="admin"></div>
+
+  <main class="container py-5">
+    <h1>מדריך סגנון חי</h1>
+    <p class="muted mb-5">כל ה-tokens והרכיבים של מערכת העיצוב במקום אחד. אם משהו נראה לא עקבי — קודם בודקים כאן.</p>
+
+    <!-- ===== צבעים ===== -->
+    <section class="mb-5">
+      <h2 class="mb-4">צבעים</h2>
+      <div class="flex flex-wrap gap-2 mb-4" id="sw-blue"></div>
+      <div class="flex flex-wrap gap-2 mb-4" id="sw-green"></div>
+      <div class="flex flex-wrap gap-2 mb-4" id="sw-gray"></div>
+      <h3 class="mb-2">סמנטיים</h3>
+      <div class="flex flex-wrap gap-2" id="sw-semantic"></div>
+    </section>
+
+    <!-- ===== טיפוגרפיה ===== -->
+    <section class="mb-5 card">
+      <h2 class="mb-4">טיפוגרפיה (Rubik)</h2>
+      <h1>כותרת ראשית h1</h1>
+      <h2>כותרת משנית h2</h2>
+      <h3>כותרת h3</h3>
+      <h4>כותרת h4</h4>
+      <p>טקסט גוף רגיל — מרכז הלמידה שלנו מלווה תלמידים בכל הגילאים ובכל המקצועות, בגובה שורה נוח לקריאה בעברית.</p>
+      <p class="text-sm muted">טקסט קטן ומעומעם למטא-מידע.</p>
+    </section>
+
+    <!-- ===== כפתורים ===== -->
+    <section class="mb-5 card">
+      <h2 class="mb-4">כפתורים</h2>
+      <div class="flex flex-wrap gap-3 items-center">
+        <a class="btn btn--primary" href="#">כפתור ראשי</a>
+        <a class="btn btn--secondary" href="#">כפתור משני</a>
+        <a class="btn btn--accent" href="#">קריאה לפעולה</a>
+        <a class="btn btn--ghost" href="#">כפתור שקוף</a>
+        <button class="icon-btn" aria-label="דוגמת כפתור אייקון">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Hero ===== -->
+    <section class="mb-5">
+      <h2 class="mb-4">Hero</h2>
+      <header class="hero" style="margin:0">
+        <div class="hero__inner">
+          <h1>כותרת הירו</h1>
+          <p>משפט תיאור קצר מתחת לכותרת.</p>
+          <a class="btn btn--accent" href="#">פעולה ראשית</a>
+        </div>
+      </header>
+    </section>
+
+    <!-- ===== כרטיסים ואריחים ===== -->
+    <section class="mb-5">
+      <h2 class="mb-4">כרטיסים (cards-grid)</h2>
+      <div class="cards-grid" style="padding-inline:0">
+        <a class="card" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+          <h3>כרטיס קישור</h3>
+        </a>
+        <a class="card" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+          <h3>עם תגית</h3>
+          <span class="badge badge--soon badge--corner">בקרוב</span>
+        </a>
+      </div>
+
+      <h2 class="mb-4 mt-6">אריחים (tile-grid)</h2>
+      <div class="tile-grid" style="padding-inline:0">
+        <a class="tile" href="#">כיתה א</a>
+        <a class="tile" href="#">כיתה ב</a>
+        <a class="tile" href="#">3 יחידות</a>
+      </div>
+    </section>
+
+    <!-- ===== תגיות והתראות ===== -->
+    <section class="mb-5 card">
+      <h2 class="mb-4">תגיות והתראות</h2>
+      <div class="flex flex-wrap gap-2 mb-4">
+        <span class="badge">רגיל</span>
+        <span class="badge badge--soon">בקרוב</span>
+        <span class="badge badge--success">הצלחה</span>
+        <span class="badge badge--error">שגיאה</span>
+        <span class="badge badge--info">מידע</span>
+      </div>
+      <div class="alert alert--success">הפעולה הושלמה בהצלחה.</div>
+      <div class="alert alert--warning">שימו לב — נדרש אישור נוסף.</div>
+      <div class="alert alert--error">שגיאה בטעינה מהשרת.</div>
+      <div class="alert alert--info">התוכן מתעדכן אחת לשעה.</div>
+    </section>
+
+    <!-- ===== טופס ===== -->
+    <section class="mb-5 card">
+      <h2 class="mb-4">טופס</h2>
+      <div class="field">
+        <label for="sg-name">שם מלא</label>
+        <input id="sg-name" type="text" placeholder="לדוגמה: דנה לוי" />
+        <span class="hint">כפי שמופיע בתעודת הזהות</span>
+      </div>
+      <div class="field">
+        <label for="sg-subject">מקצוע</label>
+        <select id="sg-subject">
+          <option>מתמטיקה</option>
+          <option>אנגלית</option>
+          <option>פיזיקה</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sg-notes">הערות</label>
+        <textarea id="sg-notes" placeholder="טקסט חופשי…"></textarea>
+      </div>
+      <button class="btn btn--primary" type="button">שליחה</button>
+    </section>
+
+    <!-- ===== טבלה ===== -->
+    <section class="mb-5">
+      <h2 class="mb-4">טבלה</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>שם</th><th>מקצוע</th><th>סטטוס</th></tr></thead>
+          <tbody>
+            <tr><td>דנה לוי</td><td>מתמטיקה</td><td><span class="badge badge--success">פעיל</span></td></tr>
+            <tr><td>יוסי כהן</td><td>אנגלית</td><td><span class="badge">ממתין</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== מודאל + שלד ===== -->
+    <section class="mb-5 card">
+      <h2 class="mb-4">מודאל ושלד טעינה</h2>
+      <button class="btn btn--secondary" type="button" onclick="document.getElementById('sg-modal').showModal()">פתח מודאל</button>
+      <dialog id="sg-modal" class="modal">
+        <h2>כותרת מודאל</h2>
+        <p>תוכן המודאל מופיע כאן.</p>
+        <div class="modal__actions">
+          <button class="btn btn--ghost" onclick="this.closest('dialog').close()">סגירה</button>
+          <button class="btn btn--primary" onclick="this.closest('dialog').close()">אישור</button>
+        </div>
+      </dialog>
+      <div class="mt-4 flex-col gap-2">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script>
+    // רינדור לוחות הצבעים מתוך המשתנים עצמם — תמיד מסונכרן עם tokens.css
+    function swatches(el, names) {
+      var css = getComputedStyle(document.documentElement);
+      el.innerHTML = names.map(function (n) {
+        var v = css.getPropertyValue(n).trim();
+        return '<div style="text-align:center;font-size:12px">' +
+          '<div style="width:64px;height:44px;border-radius:8px;border:1px solid var(--color-border);background:' + v + '"></div>' +
+          '<code>' + n + '</code></div>';
+      }).join('');
+    }
+    function scale(p) { return ['-50','-100','-200','-300','-400','-500','-600','-700','-800','-900'].map(function(s){return '--'+p+s;}); }
+    swatches(document.getElementById('sw-blue'), scale('blue'));
+    swatches(document.getElementById('sw-green'), scale('green'));
+    swatches(document.getElementById('sw-gray'), scale('gray'));
+    swatches(document.getElementById('sw-semantic'),
+      ['--color-primary','--color-primary-strong','--color-secondary','--color-accent','--color-success','--color-warning','--color-error','--color-info','--color-bg','--color-surface','--color-text']);
+  </script>
+</body>
+</html>

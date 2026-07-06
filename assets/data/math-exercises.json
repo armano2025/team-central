@@ -1,0 +1,181 @@
+{
+  "root": {
+    "title": "מתמטיקה",
+    "subtitle": "בחרו רמת הוראה",
+    "resources": [
+      { "label": "תכנית הלימודים", "url": "https://pop.education.gov.il/tchumey_daat/matmatika/" },
+      { "label": "חוזר מפמ״ר שנה״ל תשפ״ו במתמטיקה חט״ב - חט״ע", "url": "https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/tashpav/mafmar-tashpav.pdf" },
+      { "label": "חוזר מפמ״ר מתמטיקה תשפ״ו בחינוך היסודי", "url": "https://drive.google.com/file/d/1AmdzB2AT1QMOVqhgqKGpjO9qhX6TQqmK/view?usp=drivesdk" }
+    ]
+  },
+  "stages": {
+    "a": {
+      "title": "מתמטיקה יסודי",
+      "subtitle": "בחרו כיתה",
+      "grades": {
+        "1": {
+          "title": "מתמטיקה כיתה א",
+          "subtitle": "דפי עבודה ומשאבים מתוך Google Drive",
+          "links": [
+            { "label": "פתח תיקיית כיתה א", "url": "https://drive.google.com/drive/folders/1KflepnsSJF0npV0kO9ByLgRg2PKnVgRW" }
+          ]
+        },
+        "2": {
+          "title": "מתמטיקה כיתה ב",
+          "subtitle": "דפי עבודה ומשאבים מתוך Google Drive",
+          "links": [
+            { "label": "פתח תיקיית כיתה ב", "url": "https://drive.google.com/drive/folders/1GnhA3eeVowPX3t1dAzqJkrLz-x14wfVZ" }
+          ]
+        },
+        "3": {
+          "title": "מתמטיקה כיתה ג",
+          "subtitle": "דפי עבודה ומשאבים מתוך Google Drive",
+          "links": [
+            { "label": "פתח תיקיית כיתה ג", "url": "https://drive.google.com/drive/folders/1mE9U6G2DX2tZaClFerxmGSKpwZnDLIqs" }
+          ]
+        },
+        "4": {
+          "title": "מתמטיקה כיתה ד",
+          "subtitle": "דפי עבודה ומשאבים מתוך Google Drive",
+          "links": [
+            { "label": "פתח תיקיית כיתה ד", "url": "https://drive.google.com/drive/folders/1sVxmaccOEzu4UES5-foRZRkdHShtcvy-" }
+          ]
+        },
+        "5": {
+          "title": "מתמטיקה כיתה ה",
+          "subtitle": "דפי עבודה ומשאבים מתוך Google Drive",
+          "links": [
+            { "label": "פתח תיקיית כיתה ה", "url": "https://drive.google.com/drive/folders/1-qnKYmihQ3MMh0Tp-8ZclXWBNOAyrs-C" }
+          ]
+        },
+        "6": {
+          "title": "מתמטיקה כיתה ו",
+          "subtitle": "דפי עבודה ומשאבים מתוך Google Drive",
+          "links": [
+            { "label": "פתח תיקיית כיתה ו", "url": "https://drive.google.com/drive/folders/1ZkL5slBj-Cd2J37NynNtqh8ZyvGumqbJ" }
+          ]
+        }
+      }
+    },
+    "b": {
+      "title": "מתמטיקה חטיבת ביניים",
+      "subtitle": "בחרו כיתה",
+      "grades": {
+        "7": {
+          "title": "מתמטיקה כיתה ז׳ תשפ״ו",
+          "subtitle": "בחרו משאב",
+          "links": [
+            { "label": "תכנית הוראה", "url": "https://drive.google.com/file/d/1lpqbQOjoUozI33Gy3s9ZIndp4M2goAhv/view?usp=drivesdk" },
+            { "label": "פריסת הוראה", "url": "https://docs.google.com/document/d/1M_5zaioG-WNuzL-_pWLCgJJBv3vF_95b/edit?usp=drivesdk&ouid=111357209229205262417&rtpof=true&sd=true" },
+            { "label": "פתח תיקיית כיתה ז", "url": "https://drive.google.com/drive/folders/1JSZW9mfVAzzGsw1fUDpkMVHsIXXLgB2N" }
+          ]
+        },
+        "8": {
+          "title": "מתמטיקה כיתה ח׳ תשפ״ו",
+          "subtitle": "בחרו משאב",
+          "links": [
+            { "label": "תכנית הוראה", "url": "https://drive.google.com/file/d/18hobKKMGVnELal3VM1YvwnteSPlfEfnf/view?usp=drivesdk" },
+            { "label": "פריסת הוראה", "url": "https://docs.google.com/document/d/1nhNFvcJQ_x7WxL0qYr4VzWKAsinQuEHM/edit?usp=drivesdk&ouid=111357209229205262417&rtpof=true&sd=true" },
+            { "label": "פתח תיקיית כיתה ח", "url": "https://drive.google.com/drive/folders/1qmrnBPUYHSbcSM3VxiuT9Dviz6wJl-VY" }
+          ]
+        },
+        "9": {
+          "title": "מתמטיקה כיתה ט׳ תשפ״ו",
+          "subtitle": "בחרו משאב",
+          "links": [
+            { "label": "תכנית הוראה", "url": "https://drive.google.com/file/d/1ckoLZi8HCsUn8kBst9J5q2u32oRWzvAz/view?usp=drivesdk" },
+            { "label": "פריסת הוראה", "url": "https://drive.google.com/file/d/1KGO1_rLEvGVPYEV_KdTHuWbvaYZIsbS-/view?usp=drivesdk" },
+            { "label": "פתח תיקיית כיתה ט", "url": "https://drive.google.com/drive/folders/1jOcIYCmROkswVM4qddeCeSCG0Zen9vfG" }
+          ]
+        }
+      }
+    },
+    "c": {
+      "title": "מתמטיקה חטיבה עליונה",
+      "subtitle": "בחרו כיתה",
+      "grades": {
+        "10": {
+          "title": "מתמטיקה כיתה י תשפ״ו",
+          "subtitle": "בחרו יחידה",
+          "units": {
+            "3": {
+              "title": "מתמטיקה כיתה י – 3 יחידות",
+              "subtitle": "צפו בקבצים ותרגולים",
+              "links": [
+                { "label": "גש לתיקיית גוגל דרייב", "url": "https://drive.google.com/drive/folders/1Cl_4rIc6LEjFNxoEncDTK11PWaVSURDk" }
+              ]
+            },
+            "4": {
+              "title": "מתמטיקה כיתה י – 4 יחידות",
+              "subtitle": "צפו בקבצים ותרגולים",
+              "links": [
+                { "label": "גש לתיקיית גוגל דרייב", "url": "https://drive.google.com/drive/folders/1EA-aqnXNM1zEy0i-sqF8ZmOyWLxW6dfR" }
+              ]
+            },
+            "5": {
+              "title": "מתמטיקה כיתה י – 5 יחידות",
+              "subtitle": "צפו בקבצים ותרגולים",
+              "links": [
+                { "label": "גש לתיקיית גוגל דרייב", "url": "https://drive.google.com/drive/folders/1-TrFXDzcqdabC0OuLESXI89AjPYLmH4p" }
+              ]
+            }
+          }
+        },
+        "11": {
+          "title": "מתמטיקה כיתה יא",
+          "subtitle": "בחרו את רמת היחידה",
+          "units": {
+            "3": {
+              "title": "מתמטיקה יא – 3 יחידות",
+              "subtitle": "צפו בדפי עבודה מתוך גוגל דרייב",
+              "links": [
+                { "label": "גש לתיקיית Google Drive", "url": "https://drive.google.com/drive/folders/1Oi_qLpxRkmZmrV8JoE2-RebgukEKm7gN" }
+              ]
+            },
+            "4": {
+              "title": "מתמטיקה יא – 4 יחידות",
+              "subtitle": "צפו בדפי עבודה מתוך גוגל דרייב",
+              "links": [
+                { "label": "גש לתיקיית Google Drive", "url": "https://drive.google.com/drive/folders/10GvPkXSpr_wM-t2jHi_CbGaFgO1wAtnr" }
+              ]
+            },
+            "5": {
+              "title": "מתמטיקה יא – 5 יחידות",
+              "subtitle": "צפו בדפי עבודה מתוך גוגל דרייב",
+              "links": [
+                { "label": "גש לתיקיית Google Drive", "url": "https://drive.google.com/drive/folders/125ZW-iKsdA3rKlJm1p1Q8xxuFVnikot2" }
+              ]
+            }
+          }
+        },
+        "12": {
+          "title": "מתמטיקה כיתה י״ב",
+          "subtitle": "בחרו יחידה",
+          "units": {
+            "3": {
+              "title": "מתמטיקה כיתה י״ב – 3 יחידות",
+              "subtitle": "",
+              "links": [
+                { "label": "דפי עבודה מהדרייב", "url": "https://drive.google.com/drive/folders/13CARv0I12eojMIKj81vt_MVa_78RSXD8" }
+              ]
+            },
+            "4": {
+              "title": "מתמטיקה כיתה י״ב – 4 יחידות",
+              "subtitle": "",
+              "links": [
+                { "label": "דפי עבודה מהדרייב", "url": "https://drive.google.com/drive/folders/14MZNgIvXmuUHOj9gA4uSbKCg_qBgO5mx" }
+              ]
+            },
+            "5": {
+              "title": "מתמטיקה כיתה י״ב – 5 יחידות",
+              "subtitle": "",
+              "links": [
+                { "label": "דפי עבודה מהדרייב", "url": "https://drive.google.com/drive/folders/1mvpyMP8PA9-_L1ppzdTFvFBc6dhIfRWv" }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

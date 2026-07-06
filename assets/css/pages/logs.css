@@ -1,0 +1,23 @@
+/* logs.css — סגנונות ייעודיים ללוג השליחות */
+    /* רקע אדום קל רק לכישלון */
+    .card.fail {
+      background-color: #fdecea;
+    }
+    /* חיתוך טקסט והצגת החלק הנוסף בהקלקה */
+    .full-message { display: none; white-space: pre-wrap; }
+    .read-more {
+      color: var(--color-accent);
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 0.9rem;
+      margin-left: 4px;
+    }
+    /* קומפקטי יותר לקלט וסלקט */
+    .log-controls input,
+    .log-controls select {
+      min-width: 200px;
+      padding: 8px 12px;
+      border-radius: var(--border-radius);
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+    }
